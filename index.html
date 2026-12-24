@@ -232,16 +232,25 @@ const THEMA_ST = {
  {id:"rc3", icon:"🌍", titel:"RCD im TT-System", text:"R<sub>A</sub> · I<sub>ΔN</sub> ≤ 50 V", tool:["🧮 Rechentrainer","rtTrainer"]},
  {id:"rc4", icon:"🪜", titel:"Selektivität, Typen, Prüfen", text:"Kennzeichen S, Typ A, F und B, Prüftaste"},
  {id:"rctest", icon:"🏁", titel:"Abschlusstest RCD", text:"12 gemischte Fragen – bestanden ab 80 %", test:true}
+ ],
+ pr:[
+ {id:"pr1", icon:"👀", titel:"Prüfen planen und besichtigen", text:"Reihenfolge, Sichtkontrolle, Mängelliste"},
+ {id:"pr2", icon:"🔗", titel:"Schutzleiter messen", text:"R<sub>LO</sub>: erwarten, messen, deuten", init:"pruefExplorer", tool:["🧮 Rechentrainer","rloTrainer"]},
+ {id:"pr3", icon:"🧤", titel:"Isolation messen", text:"R<sub>ISO</sub> mit 500 V, Vorbereitung, Fehler eingrenzen"},
+ {id:"pr4", icon:"⚡", titel:"Mit Netzspannung messen", text:"Z<sub>S</sub>, RCD, Drehfeld, Fehlerort finden", tool:["🔎 Urteil-Trainer","urTrainer"]},
+ {id:"pr5", icon:"🔌", titel:"Geräte prüfen", text:"DIN EN 50699: Schutzklassen und Grenzwerte", tool:["🧮 Rechentrainer","gerTrainer"]},
+ {id:"prtest", icon:"🏁", titel:"Abschlusstest Prüfen", text:"13 gemischte Fragen – bestanden ab 80 %", test:true}
  ]
 };
 const STATIONEN=[].concat(...Object.entries(THEMA_ST).map(([t,a])=>a.map(x=>Object.assign(x,{thema:t}))));
-const TEST_ANZ={ld:{n:12,anz:{l1:2,l2:2,l3:1,l4:2,l5:2,l6:2,l7:1}},gf:{n:12,anz:{g1:2,g2:2,g3:2,g4:1,g5:1,g6:1,g7:1,g8:2}},ns:{n:10,anz:{ns1:3,ns2:3,ns3:4}},ab:{n:12,anz:{ab1:2,ab2:3,ab3:3,ab4:4}},rcd:{n:12,anz:{rc1:3,rc2:3,rc3:3,rc4:3}}};
+const TEST_ANZ={ld:{n:12,anz:{l1:2,l2:2,l3:1,l4:2,l5:2,l6:2,l7:1}},gf:{n:12,anz:{g1:2,g2:2,g3:2,g4:1,g5:1,g6:1,g7:1,g8:2}},ns:{n:10,anz:{ns1:3,ns2:3,ns3:4}},ab:{n:12,anz:{ab1:2,ab2:3,ab3:3,ab4:4}},rcd:{n:12,anz:{rc1:3,rc2:3,rc3:3,rc4:3}},pr:{n:13,anz:{pr1:2,pr2:3,pr3:2,pr4:3,pr5:3}}};
 const LEIT={
  ld:`Familie Herrmann in Pegnitz lässt ihre Küche renovieren. Die <i>Elektro Wiesent GmbH</i> (fiktiv) erneuert die gesamte Elektroinstallation: Elektroherd an 400 V, Geschirrspüler, Steckdosen über der Arbeitsfläche, Kühlschrank und Mikrowelle. Meisterin Seidl gibt dir die Liste der Stromkreise mit Leistungen und Leitungslängen. Du wählst die passenden Leitungen, legst die Leitungswege in den Installationszonen fest, bestimmst Verlegeart, Querschnitt und Schutzeinrichtung und prüfst den Spannungsfall. Das Ergebnis begründest du Frau Seidl im Fachgespräch.`,
  gf:`Du arbeitest bei der <i>Elektro Wiesent GmbH</i> in Pegnitz (fiktiv). Nächste Woche installierst du bei Familie Herrmann die Stromkreise der neuen Küche. Vorher bekommst du von deiner Meisterin Frau Seidl eine Sicherheitsunterweisung – Anlass ist ein Unfallbericht: Ein Kollege vom Störungsdienst stellte seinen Werkzeugkasten auf einen defekten Elektroherd und bekam einen Stromschlag. Frau Seidl will, dass du erklären kannst, <b>was da passiert ist</b>, <b>wie gefährlich</b> es war und <b>wie man den Fehlerstrom berechnet</b>. Erst nach dem bestandenen Abschlusstest darfst du mit auf die Baustelle.`,
  ns:`Gehört zu LS 2 der Einheit „Schadensfall Vereinsheim“: Drei Anlagenteile, drei Netzsysteme? Hier übst du mit eigenen Beispielen und Zahlen.`,
  ab:`Gehört zu LS 3 der Einheit „Schadensfall Vereinsheim“: Schaltet die Sicherung rechtzeitig ab? Hier übst du mit eigenen Beispielen und Zahlen.`,
- rcd:`Gehört zu LS 4 der Einheit „Schadensfall Vereinsheim“: Ein FI ist doch schon drin? Hier übst du mit eigenen Beispielen und Zahlen.`
+ rcd:`Gehört zu LS 4 der Einheit „Schadensfall Vereinsheim“: Ein FI ist doch schon drin? Hier übst du mit eigenen Beispielen und Zahlen.`,
+ pr:`Gehört zur Einheit „Erstprüfung im Dorfladen“, LS 1 bis 5. Hier übst du mit eigenen Beispielen und Zahlen.`
 };
 
 /* ---------- Lernziele (Handlungskompetenzmatrix) ---------- */
@@ -281,6 +290,14 @@ const ZIELE_T = {ld:[
  ["IB2","wählen das passende Prüfmittel und deuten das Ergebnis."],
  ["IC2","erkennen Gefahren, vor denen ein RCD nicht schützt."],
  ["IC3","lehnen das Überbrücken oder Vergrößern eines RCD begründet ab."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+],pr:[
+ ["IA1","nennen Prüfschritte, Prüfspannung und Grenzwerte."],
+ ["IA2","begründen die Reihenfolge der Erstprüfung und erklären auffällige Messwerte."],
+ ["IA3","berechnen Erwartungs- und Grenzwerte und vergleichen sie mit Messwerten."],
+ ["IB2","bereiten Messungen vor und grenzen den Fehlerort ein."],
+ ["IC2","halten beim Messen die Sicherheitsregeln ein."],
+ ["IC3","sperren unsichere Anlagen und Geräte und begründen das."],
  ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
 ]};
 const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (berechnen, übertragen)",IB2:"Können einüben (einzeichnen, messen, prüfen)",IC2:"Sicher und verantwortungsvoll handeln",IC3:"Sich positionieren, begründet entscheiden",IIB2:"Lernstand selbst einschätzen"};
@@ -1568,7 +1585,81 @@ rc4:[mcq("IA3","Vor einem RCD mit 30 mA soll ein selektiver sitzen. Welcher pass
  mcq("IA2","Die Prüftaste löst den RCD aus. Was ist damit bewiesen?",["Der RCD selbst löst aus.","Der Widerstand des Erders ist klein genug.","Der Schutzleiter ist in Ordnung."],"Mehr sagt sie nicht."),mcq("IC3","Ein RCD löst jede Woche aus. Der Kunde will einen mit 300 mA. Deine Antwort?",["Fehler suchen und Stromkreise aufteilen","300 mA einbauen und beobachten","den RCD überbrücken und beobachten"],"Das Auslösen ist eine Warnung."),mcq("IB2","Womit prüfst du Auslösestrom und Auslösezeit?",["mit dem Installationstester","mit dem zweipoligen Spannungsprüfer","mit der Prüftaste"],"Nur er erzeugt einen definierten Fehlerstrom.")]
 });
 
-const SEITEN = [["start","🗺️ Übersicht LF 5"],["ld","🍳 Leitungen dimensionieren"],["gf","⚠️ Gefahren und Sicherheit"],["ns","🔌 Netzsysteme"],["ab","⏱️ Abschaltbedingungen"],["rcd","🛡️ RCD"],["fs","🧩 Fehlerstromkreis-Trainer"],["arena","🎮 Arena"],["info","ℹ️ So lernst du"]];
+/* =========================================================
+   THEMA 6: PRÜFEN NACH DIN VDE 0100-600 (Stand 25.12.2026)
+   ========================================================= */
+let PL=null;
+function pruefExplorer(ziel){PL={ziel,l:22,q:1.5,m:.31};plZ();}
+function plZ(){const r=PL.l/(KAPPA*PL.q),d=PL.m-r,k=d<-.1?["merke","zu klein","So wenig ist bei dieser Länge kaum möglich. Prüfe Nullabgleich, Länge und Messpunkt."]:d<=.1?["feedback ok","passt","Der Messwert liegt nahe am Erwartungswert."]:d<=.3?["merke","auffällig","Deutlich über dem Erwartungswert: Klemmen prüfen und neu messen."]:["feedback nein","nicht in Ordnung","Viel zu hoch. Meist ist eine Klemme locker oder korrodiert."];
+ const X=v=>30+Math.min(v,2)/2*560;
+ $("#"+PL.ziel).innerHTML=`<div class="regler">${[1.5,2.5,4,6].map(q=>`<button class="btn ${q===PL.q?"":"zweit"}" onclick="PL.q=${q};plZ()">${mm(q)}</button>`).join("")}</div>
+ <p><label>Länge: <input type="range" min="2" max="60" value="${PL.l}" oninput="document.getElementById('plw1').textContent=this.value+' m'" onchange="PL.l=+this.value;plZ()" style="width:min(360px,60%)"></label> <b id="plw1">${PL.l} m</b></p>
+ <p><label>Messwert: <input type="range" min="0.05" max="2" step="0.01" value="${PL.m}" oninput="document.getElementById('plw2').textContent=fx(+this.value,2)+' Ω'" onchange="PL.m=+this.value;plZ()" style="width:min(360px,60%)"></label> <b id="plw2">${fx(PL.m,2)} Ω</b></p>
+ <svg class="szene" viewBox="0 0 620 96" style="max-width:700px"><rect x="30" y="36" width="${X(r+.1)-30}" height="24" fill="#a5d6a7"/><rect x="${X(r+.1)}" y="36" width="${X(r+.3)-X(r+.1)}" height="24" fill="#ffe082"/><rect x="${X(r+.3)}" y="36" width="${590-X(r+.3)}" height="24" fill="#ffcdd2"/><line x1="${X(PL.m)}" y1="26" x2="${X(PL.m)}" y2="68" stroke="#C62828" stroke-width="3"/><text x="${X(PL.m)}" y="20" font-size="13" text-anchor="middle" fill="#C62828">${fx(PL.m,2)} Ω</text><text x="30" y="84" font-size="12">0 Ω</text><text x="590" y="84" font-size="12" text-anchor="end">2 Ω</text></svg>
+ <div class="${k[0]}"><b>Erwartet: ${fx(r,2)} Ω · gemessen: ${fx(PL.m,2)} Ω → ${k[1]}.</b> ${k[2]}</div><p class="klein">Die Stufen 0,1 Ω und 0,3 Ω über dem Erwartungswert sind Übungswerte. Die Norm nennt keine feste Grenze.</p>`;}
+const RLO_AUFG={
+ rlo:()=>{const l=wahl([13,16,19,23,27,32,37,43,48]),q=wahl([1.5,2.5,4,6]);return {text:`Schutzleiter ${mm(q)} Cu, Länge ${l} m, κ = 56 m/(Ω·mm²). Welchen Widerstand erwartest du?`,l:l/(KAPPA*q),nk:2,einheit:"Ω",hilfen:["Nur eine Ader wird gemessen, also einfache Länge.","R = l / (κ · A)"],loes:`R = ${l} m / (56 · ${de(q,1)} mm²) = ${OHM(l/(KAPPA*q))}`};},
+ strom:()=>{const r=wahl([1.2,1.6,1.9,2.4,2.6]),i=wahl([6,7,9,11]);return {text:`Eine Klemme hat ${fx(r,1)} Ω zu viel. Es fließen ${i} A. Welche Leistung wird an der Klemme zu Wärme?`,l:r*i*i,nk:1,einheit:"W",hilfen:["P = I² · R"],loes:`P = (${i} A)² · ${fx(r,1)} Ω = ${fx(r*i*i,1)} W`};}
+};
+var rloTrainer=ldTrainerBau("rlo","Schutzleiter und Klemmen",RLO_AUFG);
+const GER_AUFG={
+ pe:()=>{const l=wahl([3,4,9,12,16,19,22,27,30,36]),n=Math.max(0,Math.ceil((l-5)/7.5)),g=Math.min(1,.3+.1*n);return {text:`Anschluss- oder Verlängerungsleitung, ${l} m lang, bis 1,5 mm². Wie groß darf der Schutzleiterwiderstand höchstens sein?`,l:g,nk:2,einheit:"Ω",hilfen:["Bis 5 m: 0,3 Ω","Je weitere angefangene 7,5 m kommen 0,1 Ω dazu, höchstens 1,0 Ω."],loes:n?`${l} m − 5 m = ${l-5} m → ${n===1?"ein angefangenes Stück":n+" angefangene Stücke"}; 0,3 Ω + ${n} · 0,1 Ω = ${OHM(g)}${.3+.1*n>1.001?" (Obergrenze)":""}`:`Bis 5 m gilt ${OHM(.3)}`};}
+};
+var gerTrainer=ldTrainerBau("ger","Grenzwert Schutzleiterwiderstand",GER_AUFG);
+var urTrainer=wahlTrainerBau("ur","Messwerte beurteilen","Wie urteilst du?",["bestanden","auffällig","nicht bestanden"],[
+ ["Neue Leitung, R<sub>ISO</sub> = 0,35 MΩ bei 500 V.","nicht bestanden","Gefordert ist mindestens 1 MΩ."],
+ ["Neue Leitung, R<sub>ISO</sub> über 500 MΩ.","bestanden","So sieht eine gesunde neue Leitung aus."],
+ ["Neue Leitung, R<sub>ISO</sub> = 1,8 MΩ, die Nachbarn liegen über 500 MΩ.","auffällig","Formal erfüllt, aber irgendetwas stimmt nicht. Ursache suchen."],
+ ["R<sub>LO</sub>: erwartet 0,31 Ω, gemessen 0,34 Ω.","bestanden","Nahe am Erwartungswert."],
+ ["R<sub>LO</sub>: erwartet 0,27 Ω, gemessen + 1,10 Ω und − 0,75 Ω.","nicht bestanden","Viel zu hoch und je nach Polung verschieden: Der Kontakt ist schlecht."],
+ ["B16, Z<sub>S</sub> gemessen 0,69 Ω, erwartet 0,65 Ω.","bestanden","Grenze 1,92 Ω, der Wert passt zur Erwartung."],
+ ["B16, Z<sub>S</sub> gemessen 1,75 Ω, erwartet 0,70 Ω.","auffällig","Unter 1,92 Ω, aber weit über der Erwartung: Klemmen prüfen."],
+ ["C16, Z<sub>S</sub> gemessen 1,20 Ω.","nicht bestanden","Grenze 2/3 · 230 V / 160 A = 0,96 Ω."],
+ ["RCD 30 mA löst bei 24 mA nach 26 ms aus.","bestanden","Zwischen 15 mA und 30 mA und schneller als 300 ms."],
+ ["RCD 30 mA löst erst bei 39 mA aus.","nicht bestanden","Er muss spätestens bei 30 mA auslösen."],
+ ["CEE-Steckdose: Der Tester zeigt Linksdrehfeld.","nicht bestanden","Motoren drehen falsch herum. Zwei Außenleiter tauschen, natürlich spannungsfrei."]]);
+Object.assign(INFO,{
+pr1:()=>`<p>Bevor eine neue Anlage ans Netz geht, macht eine Elektrofachkraft die <b>Erstprüfung</b> nach DIN VDE 0100-600. Sie besteht aus drei Teilen:</p>
+ <table><tr><th>Teil</th><th>Was</th><th>Netzspannung</th></tr><tr><td>1 Besichtigen</td><td>Auswahl, Zustand, Farben, Beschriftung, Schutz gegen Berühren</td><td>aus</td></tr><tr><td>2 Messen ohne Netz</td><td>Schutzleiter R<sub>LO</sub>, Isolation R<sub>ISO</sub></td><td>aus</td></tr><tr><td>3 Messen mit Netz, Erproben</td><td>Schleifenimpedanz Z<sub>S</sub>, RCD, Drehfeld, Funktion</td><td>ein</td></tr></table>
+ <div class="merke"><b>Die Reihenfolge schützt dich.</b> Eingeschaltet wird erst, wenn Schutzleiter und Isolation in Ordnung sind.</div>
+ <h3>Drei Fragen beim Besichtigen</h3><ul><li>Kann jemand etwas Blankes berühren?</li><li>Passt das Material zum Raum, zum Beispiel die Schutzart IP?</li><li>Gilt I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>, und hat die Steckdose einen RCD mit höchstens 30 mA?</li></ul>
+ <h3>Das Protokoll</h3><p>Jeder Mangel bekommt vier Angaben: <b>Ort, Befund mit Messwert, Gefahr, Maßnahme</b>. Nach der Reparatur wird neu geprüft.</p>${TB("Prüfen elektrischer Anlagen")}`,
+pr2:()=>`<p>Mit <b>R<sub>LO</sub></b> prüfst du, ob Schutzleiter und Potenzialausgleich durchgehend verbunden sind. Der Tester misst mit mindestens 0,2 A Gleichstrom, einmal mit + und einmal mit −.</p>
+ <div class="merke"><b>Erwartungswert: R = l / (κ · A)</b><br>Beispiel: 24 m, 1,5 mm² Cu: 24 / (56 · 1,5) Ω = 0,29 Ω</div><div id="viz"></div>
+ <h3>So deutest du die Werte</h3><ul><li>nahe am Erwartungswert: in Ordnung</li><li>viel höher: Klemme locker oder Ader beschädigt</li><li>+ und − verschieden: Korrosion oder schlechter Kontakt</li></ul>
+ <div class="hinweis">Nullabgleich der Messleitungen nicht vergessen. Er wird nötig, sobald du die Leitungen wechselst.</div>${TB("Durchgängigkeit des Schutzleiters")}`,
+pr3:()=>`<p>Der <b>Isolationswiderstand</b> zeigt, ob zwischen den Leitern alles dicht ist. In Anlagen mit 230/400 V misst du mit <b>500 V Gleichspannung</b>. Gefordert ist mindestens <b>1 MΩ</b>.</p>
+ <h3>Vorbereiten</h3><ol><li>Spannungsfrei schalten und feststellen, dass keine Spannung da ist.</li><li>N von PE trennen.</li><li>Lampen heraus, Geräte ausstecken, Elektronik abklemmen.</li><li>LS-Schalter und Lichtschalter einschalten, damit die ganze Leitung geprüft wird.</li></ol>
+ <div class="feedback nein"><b>500 V an den Messspitzen:</b> Niemand berührt die Anlage. Nach der Messung warten, bis der Tester entladen hat.</div>
+ <h3>Fehler eingrenzen</h3><p>Zeigt der ganze Verteiler einen schlechten Wert, schaltest du die Stromkreise einzeln ab. Springt der Wert nach oben, liegt der Fehler im Kreis, den du gerade abgeschaltet hast.</p>
+ <div class="merke">Neue Leitungen haben meist über 500 MΩ. 2 MΩ sind erlaubt, aber ein Warnzeichen.</div>${TB("Isolationswiderstand")}`,
+pr4:()=>`<p>Jetzt ist die Anlage eingeschaltet. <b>In der Schule nur mit Freigabe der Lehrkraft und nie allein.</b></p>
+ <table><tr><th>Messung</th><th>Wo</th><th>In Ordnung, wenn …</th></tr><tr><td>Z<sub>S</sub></td><td>am Ende jedes Stromkreises, L gegen PE</td><td>Z<sub>S</sub> ≤ 2/3 · U₀ / I<sub>a</sub></td></tr><tr><td>RCD 30 mA</td><td>an einer Steckdose dahinter</td><td>Auslösestrom über 15 bis 30 mA, höchstens 300 ms, U<sub>B</sub> höchstens 50 V</td></tr><tr><td>Drehfeld</td><td>an der CEE-Steckdose</td><td>Rechtsdrehfeld</td></tr></table>
+ <h3>Aus zwei Messungen den Ort finden</h3><table><tr><th>R<sub>LO</sub></th><th>Z<sub>S</sub></th><th>Fehler vermutlich im</th></tr><tr><td>gut</td><td>schlecht</td><td>Außenleiter</td></tr><tr><td>schlecht</td><td>schlecht</td><td>Schutzleiter</td></tr></table>
+ <div class="merke"><b>Halbieren:</b> Miss an den Dosen dazwischen. Der Fehler liegt dort, wo der Wert springt.</div>
+ <div class="hinweis">Vor der RCD-Messung alle Geräte ausstecken. Ihr Ableitstrom kommt zum Prüfstrom dazu, der RCD scheint dann zu früh auszulösen.</div>${TB("Schleifenimpedanz und RCD-Prüfung")}`,
+pr5:()=>`<p>Geräte mit Stecker werden wiederkehrend nach DIN EN 50699 (VDE 0702) geprüft, nach einer Reparatur nach DIN EN 50678 (VDE 0701). Die alte Bezeichnung DIN VDE 0701-0702 steht noch auf vielen Prüfgeräten.</p>
+ <div class="merke"><b>Reihenfolge:</b> Sichtprüfung → Schutzleiter → Isolation → Schutzleiter- oder Berührungsstrom → Funktion → Protokoll</div>
+ <div style="overflow-x:auto"><table><tr><th>Messung</th><th>Schutzklasse I</th><th>Schutzklasse II</th></tr><tr><td>Schutzleiterwiderstand</td><td>0,3 Ω bis 5 m, je angefangene 7,5 m 0,1 Ω mehr, höchstens 1,0 Ω</td><td>entfällt</td></tr><tr><td>Isolation</td><td>1,0 MΩ, mit Heizelement 0,3 MΩ</td><td>2,0 MΩ</td></tr><tr><td>Strom</td><td>Schutzleiterstrom höchstens 3,5 mA</td><td>Berührungsstrom höchstens 0,5 mA</td></tr></table></div>
+ <ul><li>Leitung beim Messen des Schutzleiters <b>bewegen</b>: Springt der Wert, ist eine Ader fast gebrochen.</li><li>Geräteschalter bei der Isolationsmessung <b>einschalten</b>, sonst prüfst du nur die Zuleitung.</li><li>Bei der Isolationsmessung liegen <b>500 V</b> an: Stecker und Prüfspitze nicht berühren.</li><li>Strom am Netz in <b>beiden Steckerstellungen</b> messen, der größere Wert zählt. Den Prüfling dabei nicht anfassen.</li></ul>
+ <div class="feedback nein">Sichtprüfung nicht bestanden? Gerät sofort sperren, nicht weiter messen.</div>${TB("Prüfen ortsveränderlicher Geräte")}`
+});
+Object.assign(KARTEN,{
+pr1:[["Welche Norm gilt für die Erstprüfung?","<b>DIN VDE 0100-600</b>"],["Womit beginnt jede Prüfung?","Mit dem <b>Besichtigen</b>, spannungsfrei."],["Wann darf eingeschaltet werden?","Wenn <b>Schutzleiter und Isolation</b> in Ordnung sind."],["Vier Angaben zu jedem Mangel?","<b>Ort, Befund, Gefahr, Maßnahme</b>"],["Bedingung für LS-Schalter und Leitung?","<b>I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub></b>"]],
+pr2:[["Was prüfst du mit R<sub>LO</sub>?","Ob der <b>Schutzleiter durchgehend</b> verbunden ist."],["Erwartungswert berechnen?","<b>R = l / (κ · A)</b>, einfache Länge"],["Warum misst man mit + und −?","Verschiedene Werte zeigen <b>Korrosion</b> oder schlechten Kontakt."],["Wozu der Nullabgleich?","Er zieht den Widerstand der <b>Messleitungen</b> ab."],["Mit welchem Strom wird gemessen?","Mit mindestens <b>0,2 A</b>"]],
+pr3:[["Prüfspannung bei 230/400 V?","<b>500 V DC</b>"],["Kleinster erlaubter R<sub>ISO</sub>?","<b>1 MΩ</b>"],["Warum müssen Lampen heraus?","Sonst misst du die <b>Lampe</b> statt der Leitung."],["Warum LS-Schalter und Schalter ein?","Damit die <b>ganze Leitung</b> geprüft wird."],["Üblicher Wert neuer Leitungen?","Meist über <b>500 MΩ</b>"]],
+pr4:[["Wo misst du Z<sub>S</sub>?","Am <b>Ende</b> des Stromkreises, L gegen PE."],["Auslösebereich eines RCD mit 30 mA?","über <b>15 mA bis 30 mA</b>"],["R<sub>LO</sub> gut, Z<sub>S</sub> schlecht?","Der Fehler sitzt vermutlich im <b>Außenleiter</b>."],["Welches Drehfeld hat eine CEE-Steckdose?","<b>Rechtsdrehfeld</b>"],["Wie findest du den Fehlerort schnell?","<b>Halbieren</b>: in der Mitte messen und den Sprung suchen."]],
+pr5:[["Norm für die Wiederholungsprüfung von Geräten?","<b>DIN EN 50699</b> (VDE 0702)"],["Schutzleiterwiderstand bis 5 m Leitung?","höchstens <b>0,3 Ω</b>"],["R<sub>ISO</sub> bei Schutzklasse II?","mindestens <b>2,0 MΩ</b>"],["Warum bewegst du die Leitung beim Messen?","Um eine <b>fast gebrochene Ader</b> zu finden."],["Sichtprüfung nicht bestanden?","<b>Sofort sperren</b>, nicht weiter messen."]]
+});
+Object.assign(QUIZ,{
+pr1:[{typ:"zu",k:"IA2",f:"Was gehört zu welchem Prüfschritt?",p:[["Besichtigen","fehlende Abdeckung sehen"],["Messen ohne Netz","Isolation"],["Messen mit Netz","Schleifenimpedanz"],["Erproben","Prüftaste des RCD drücken"]],e:"Erst schauen, dann ohne Netz messen, dann mit Netz."},mcq("IA2","Warum misst man die Schleifenimpedanz erst nach dem Schutzleiter?",["Bei defektem Schutzleiter könnten Gehäuse Spannung führen.","Das Messgerät muss zuerst warm werden.","Die Leitung ist vorher zu kalt für eine genaue Messung."],"Für Z<sub>S</sub> muss die Anlage eingeschaltet sein."),mcq("IB2","Welcher Eintrag in der Mängelliste ist vollständig?",["Keller, Dose 2: Deckel fehlt, Berühren möglich, Deckel montieren","Keller: Es fehlt etwas, bitte bei Gelegenheit einmal nachsehen","Deckel fehlt"],"Ort, Befund, Gefahr und Maßnahme."),mcq("IA3","Leitung mit I<sub>z</sub> = 18 A, LS-Schalter B20. Was sagst du?",["Mangel, 20 A sind mehr als 18 A.","In Ordnung, weil B-Schalter früh auslösen.","In Ordnung, wenn ein RCD vorhanden ist."],"I<sub>n</sub> ≤ I<sub>z</sub> ist nicht erfüllt."),mcq("IC3","Der Kunde will sofort einschalten, die Isolation ist noch nicht gemessen. Was tust du?",["ablehnen und erklären, was passieren kann","kurz einschalten und danach messen","einschalten, wenn der Kunde unterschreibt"],"Die Verantwortung bleibt bei der Fachkraft.")],
+pr2:[zq("IA3","Schutzleiter 39 m, 2,5 mm² Cu, κ = 56 m/(Ω·mm²). Welchen Widerstand erwartest du?",39/140,2,"Ω","39 / (56 · 2,5) Ω = 0,28 Ω."),zq("IA3","Schutzleiter 14 m, 1,5 mm² Cu, κ = 56 m/(Ω·mm²). Welchen Widerstand erwartest du?",14/84,2,"Ω","14 / (56 · 1,5) Ω = 0,17 Ω."),mcq("IA2","Du misst + 0,95 Ω und − 0,60 Ω. Was vermutest du?",["eine korrodierte oder lockere Klemme","einen Fehler im Außenleiter","eine zu kurze Leitung"],"Ein guter Kontakt zeigt bei beiden Polungen denselben Wert."),mcq("IB2","Du hast die Messleitungen gewechselt. Was machst du zuerst?",["einen neuen Nullabgleich","die Isolation messen","die Batterie des Testers tauschen"],"Sonst misst du die Leitungen mit."),mcq("IA2","Warum rechnest du hier mit der einfachen Länge?",["Gemessen wird nur der Schutzleiter.","Der Strom fließt über L und PE.","Kupfer leitet in einer Richtung besser."],"Bei Z<sub>S</sub> wären es zwei Leiter, also 2 · l.")],
+pr3:[mcq("IA1","Mit welcher Spannung misst du die Isolation in einer Anlage mit 230/400 V?",["500 V DC","230 V AC","50 V DC"],"Gleichspannung, damit die Leitungskapazität nicht stört."),mcq("IA2","Der Lichtschalter war bei der Messung aus. Was ist das Problem?",["Die Leitung hinter dem Schalter wurde nicht geprüft.","Der Wert wird dadurch zu klein.","Der Schalter wird durch 500 V beschädigt."],"Nach dem Schalter bleibt alles ungeprüft."),mcq("IB2","Der ganze Verteiler zeigt 0,5 MΩ. Du schaltest Kreis 3 ab, der Wert springt über 500 MΩ. Wo liegt der Fehler?",["in Kreis 3","im Hauptverteiler","in allen Kreisen außer Kreis 3"],"Mit dem Kreis verschwindet auch der Fehler."),zq("IA3","500 V liegen an 0,4 MΩ. Wie groß ist der Strom in Milliampere?",1.25,2,"mA","I = 500 V / 400 000 Ω = 1,25 mA."),mcq("IC2","Während der Isolationsmessung will jemand eine Klemme nachziehen. Was gilt?",["Stopp, die Messspannung beträgt 500 V.","Erlaubt, es fließt ja nur wenig Strom.","Erlaubt, solange der Verteiler abgeschaltet ist."],"Während der Messung berührt niemand die Anlage.")],
+pr4:[zq("IA3","C6, U₀ = 230 V: Wie groß darf der <b>Messwert</b> Z<sub>S</sub> höchstens sein?",2/3*230/60,2,"Ω","I<sub>a</sub> = 10 · 6 A = 60 A; 2/3 · 230 V / 60 A = 2,56 Ω."),mcq("IB2","R<sub>LO</sub> ist gut, Z<sub>S</sub> viel zu groß. Wo suchst du?",["im Außenleiter","im Schutzleiter","im Potenzialausgleich"],"Der Schutzleiter ist schon als gut nachgewiesen."),mcq("IB2","Verteiler 0,30 Ω, Dose A 1,70 Ω, Dose B 1,80 Ω. Wo liegt der Fehler?",["zwischen Verteiler und Dose A","zwischen Dose A und Dose B","hinter Dose B"],"Dort springt der Wert um 1,40 Ω."),mcq("IA2","Ein RCD mit 30 mA löst bei der Messung schon bei 9 mA aus. Was prüfst du zuerst?",["ob noch Geräte eingesteckt sind","ob die Leitung zu dünn ist","ob das Drehfeld stimmt"],"Der Ableitstrom der Geräte kommt zum Prüfstrom dazu."),mcq("IA1","In welchem Bereich darf ein RCD mit 30 mA auslösen?",["über 15 mA bis 30 mA","über 30 mA bis 60 mA","unter 15 mA"],"Bis 0,5 · I<sub>ΔN</sub> darf er nicht, ab I<sub>ΔN</sub> muss er."),mcq("IC3","Z<sub>S</sub> liegt knapp unter der Grenze, erwartet war ein Drittel davon. Was tust du?",["Ursache suchen, obwohl der Wert erlaubt ist","abhaken, der Grenzwert ist eingehalten","einen anderen Wert eintragen"],"Eine lockere Klemme wird mit der Zeit schlechter.")],
+pr5:[zq("IA3","Verlängerungsleitung 41 m, 1,5 mm². Wie groß darf der Schutzleiterwiderstand höchstens sein?",.8,2,"Ω","41 m − 5 m = 36 m, das sind fünf angefangene Stücke: 0,3 Ω + 0,5 Ω = 0,80 Ω."),mcq("IA3","Handrührgerät, Schutzklasse II, R<sub>ISO</sub> = 1,2 MΩ. Was gilt?",["nicht bestanden, gefordert sind 2,0 MΩ","bestanden, gefordert ist 1,0 MΩ","bestanden, gefordert sind 0,3 MΩ"],"Schutzklasse II hat keinen Schutzleiter, die Isolation muss mehr leisten."),mcq("IB2","Beim Bewegen der Leitung springt der Schutzleiterwiderstand. Was machst du?",["Gerät sperren, die Leitung ist defekt","den kleinsten Wert eintragen","die Leitung nicht mehr bewegen und neu messen"],"Eine Ader ist vermutlich fast gebrochen."),mcq("IA2","Warum schaltest du das Gerät bei der Isolationsmessung ein?",["Sonst prüfst du nur die Zuleitung.","Sonst löst der RCD aus.","Damit es warm wird."],"Hinter dem Schalter bliebe alles ungeprüft."),mcq("IC3","An einem Bügeleisen liegt eine Ader frei. Die Besitzerin braucht es heute noch. Was tust du?",["sperren und den Grund erklären","mit Isolierband umwickeln und zurückgeben","erst messen, dann bei guten Werten zurückgeben"],"Die Sichtprüfung ist nicht bestanden.")]
+});
+
+const SEITEN = [["start","🗺️ Übersicht LF 5"],["ld","🍳 Leitungen dimensionieren"],["gf","⚠️ Gefahren und Sicherheit"],["ns","🔌 Netzsysteme"],["ab","⏱️ Abschaltbedingungen"],["rcd","🛡️ RCD"],["pr","📋 Prüfen"],["fs","🧩 Fehlerstromkreis-Trainer"],["arena","🎮 Arena"],["info","ℹ️ So lernst du"]];
 const HOME_URL="https://bs1-et.github.io/EEG11/";
 const HOME_BTN=`<button onclick="location.href=HOME_URL" title="Zur Startseite der EEG 11 mit allen Lern-Apps">🏠 EEG 11</button>`;
 function nav(aktiv){

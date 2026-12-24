@@ -183,8 +183,8 @@ header .logospalte{display:flex;flex-direction:column;align-items:center;gap:4px
 const THEMEN = [
  {id:"ld", nr:1, icon:"🍳", titel:"Projekt Küche: Leitungen verlegen und dimensionieren", text:"Kabel und Leitungen, Installationszonen, Verlegearten, Strombelastbarkeit, Nennstromregel, Spannungsfall", aktiv:true},
  {id:"gf", nr:2, icon:"⚠️", titel:"Gefahren des elektrischen Stroms und Sicherheit", text:"Fehlerarten, Wirkungen des Stroms, Berührungsspannung, Schutzarten und Schutzklassen, Sicherheitsregeln, Fehlerstromkreise", aktiv:true},
- {id:"ab", nr:3, icon:"⏱️", titel:"Abschaltbedingungen von Überstromschutzorganen", text:"Abschaltzeiten, Schleifenimpedanz, Auslösestrom von LS-Schalter und Schmelzsicherung"},
- {id:"ns", nr:4, icon:"🔌", titel:"Netzsysteme", text:"TN-C, TN-S, TN-C-S, TT und IT – Aufbau und Fehlerschleife"},
+ {id:"ns", nr:3, icon:"🔌", titel:"Netzsysteme", text:"TN-C, TN-S, TN-C-S, TT und IT – Aufbau und Fehlerschleife"},
+ {id:"ab", nr:4, icon:"⏱️", titel:"Abschaltbedingungen von Überstromschutzorganen", text:"Abschaltzeiten, Schleifenimpedanz, Auslösestrom von LS-Schalter und Schmelzsicherung"},
  {id:"rcd", nr:5, icon:"🛡️", titel:"RCD und Schutzmaßnahmen", text:"Fehlerstrom-Schutzeinrichtung, zusätzlicher Schutz, Schutz durch automatische Abschaltung"},
  {id:"pr", nr:6, icon:"📋", titel:"Prüfen nach DIN VDE 0100-600", text:"Besichtigen, Erproben, Messen, Prüfprotokoll"},
  {id:"wdh", nr:7, icon:"🎯", titel:"Jahreswiederholung IET 11", text:"Gemischte Aufgaben aus allen Themen"}
@@ -212,13 +212,36 @@ const THEMA_ST = {
  {id:"g7", icon:"🔴", titel:"Fehlerstromkreise verstehen", text:"Fehlerweg einzeichnen, Ersatzschaltbild, Rechenweg an zwei Musteraufgaben", init:"musterInit"},
  {id:"g8", icon:"🧩", titel:"Fehlerstromkreis-Trainer", text:"Übungsaufgaben plus Zufallsaufgaben", tool:["🧩 Trainer","fsTrainer"]},
  {id:"gtest", icon:"🏁", titel:"Abschlusstest Gefahren und Sicherheit", text:"12 gemischte Fragen – bestanden ab 80 %", test:true}
+ ],
+ ns:[
+ {id:"ns1", icon:"🔤", titel:"Netzsysteme erkennen", text:"TN-C, TN-S, TN-C-S, TT und IT im Bild, mit Fehlerweg", init:"netzExplorer", tool:["🔎 Netz-Trainer","nwTrainer"]},
+ {id:"ns2", icon:"🟩", titel:"PEN-Leiter", text:"Zwei Aufgaben, Aufteilung, Gefahr beim Bruch"},
+ {id:"ns3", icon:"🔁", titel:"Fehlerschleife", text:"Fehlerstrom im TN- und TT-System vergleichen und berechnen", tool:["🧮 Rechentrainer","fslTrainer"]},
+ {id:"nstest", icon:"🏁", titel:"Abschlusstest Netzsysteme", text:"10 gemischte Fragen – bestanden ab 80 %", test:true}
+ ],
+ ab:[
+ {id:"ab1", icon:"⏱️", titel:"Abschaltzeiten", text:"0,2 s, 0,4 s, 1 s, 5 s – was gilt wo?"},
+ {id:"ab2", icon:"📈", titel:"LS-Schalter und Schmelzsicherung", text:"Kennlinien B, C und D, Abschaltstrom I<sub>a</sub>", init:"kennExplorer"},
+ {id:"ab3", icon:"🔗", titel:"Schleifenimpedanz", text:"Z<sub>S</sub> aus Netz, Länge und Querschnitt berechnen", tool:["🧮 Rechentrainer","zsTrainer"]},
+ {id:"ab4", icon:"✅", titel:"Nachweis und Messwert", text:"U₀ / I<sub>a</sub> und die 2/3-Regel", tool:["🧮 Rechentrainer","naTrainer"]},
+ {id:"abtest", icon:"🏁", titel:"Abschlusstest Abschaltbedingungen", text:"12 gemischte Fragen – bestanden ab 80 %", test:true}
+ ],
+ rcd:[
+ {id:"rc1", icon:"🧲", titel:"So arbeitet ein RCD", text:"Differenzstrom, Auslösebereich, Auslösezeit", init:"rcdExplorer"},
+ {id:"rc2", icon:"❓", titel:"Wann löst er aus?", text:"Fehlerfälle beurteilen, zusätzlicher Schutz mit 30 mA", tool:["🔎 Fall-Trainer","rwTrainer"]},
+ {id:"rc3", icon:"🌍", titel:"RCD im TT-System", text:"R<sub>A</sub> · I<sub>ΔN</sub> ≤ 50 V", tool:["🧮 Rechentrainer","rtTrainer"]},
+ {id:"rc4", icon:"🪜", titel:"Selektivität, Typen, Prüfen", text:"Kennzeichen S, Typ A, F und B, Prüftaste"},
+ {id:"rctest", icon:"🏁", titel:"Abschlusstest RCD", text:"12 gemischte Fragen – bestanden ab 80 %", test:true}
  ]
 };
 const STATIONEN=[].concat(...Object.entries(THEMA_ST).map(([t,a])=>a.map(x=>Object.assign(x,{thema:t}))));
-const TEST_ANZ={ld:{n:12,anz:{l1:2,l2:2,l3:1,l4:2,l5:2,l6:2,l7:1}},gf:{n:12,anz:{g1:2,g2:2,g3:2,g4:1,g5:1,g6:1,g7:1,g8:2}}};
+const TEST_ANZ={ld:{n:12,anz:{l1:2,l2:2,l3:1,l4:2,l5:2,l6:2,l7:1}},gf:{n:12,anz:{g1:2,g2:2,g3:2,g4:1,g5:1,g6:1,g7:1,g8:2}},ns:{n:10,anz:{ns1:3,ns2:3,ns3:4}},ab:{n:12,anz:{ab1:2,ab2:3,ab3:3,ab4:4}},rcd:{n:12,anz:{rc1:3,rc2:3,rc3:3,rc4:3}}};
 const LEIT={
  ld:`Familie Herrmann in Pegnitz lässt ihre Küche renovieren. Die <i>Elektro Wiesent GmbH</i> (fiktiv) erneuert die gesamte Elektroinstallation: Elektroherd an 400 V, Geschirrspüler, Steckdosen über der Arbeitsfläche, Kühlschrank und Mikrowelle. Meisterin Seidl gibt dir die Liste der Stromkreise mit Leistungen und Leitungslängen. Du wählst die passenden Leitungen, legst die Leitungswege in den Installationszonen fest, bestimmst Verlegeart, Querschnitt und Schutzeinrichtung und prüfst den Spannungsfall. Das Ergebnis begründest du Frau Seidl im Fachgespräch.`,
- gf:`Du arbeitest bei der <i>Elektro Wiesent GmbH</i> in Pegnitz (fiktiv). Nächste Woche installierst du bei Familie Herrmann die Stromkreise der neuen Küche. Vorher bekommst du von deiner Meisterin Frau Seidl eine Sicherheitsunterweisung – Anlass ist ein Unfallbericht: Ein Kollege vom Störungsdienst stellte seinen Werkzeugkasten auf einen defekten Elektroherd und bekam einen Stromschlag. Frau Seidl will, dass du erklären kannst, <b>was da passiert ist</b>, <b>wie gefährlich</b> es war und <b>wie man den Fehlerstrom berechnet</b>. Erst nach dem bestandenen Abschlusstest darfst du mit auf die Baustelle.`
+ gf:`Du arbeitest bei der <i>Elektro Wiesent GmbH</i> in Pegnitz (fiktiv). Nächste Woche installierst du bei Familie Herrmann die Stromkreise der neuen Küche. Vorher bekommst du von deiner Meisterin Frau Seidl eine Sicherheitsunterweisung – Anlass ist ein Unfallbericht: Ein Kollege vom Störungsdienst stellte seinen Werkzeugkasten auf einen defekten Elektroherd und bekam einen Stromschlag. Frau Seidl will, dass du erklären kannst, <b>was da passiert ist</b>, <b>wie gefährlich</b> es war und <b>wie man den Fehlerstrom berechnet</b>. Erst nach dem bestandenen Abschlusstest darfst du mit auf die Baustelle.`,
+ ns:`Gehört zu LS 2 der Einheit „Schadensfall Vereinsheim“: Drei Anlagenteile, drei Netzsysteme? Hier übst du mit eigenen Beispielen und Zahlen.`,
+ ab:`Gehört zu LS 3 der Einheit „Schadensfall Vereinsheim“: Schaltet die Sicherung rechtzeitig ab? Hier übst du mit eigenen Beispielen und Zahlen.`,
+ rcd:`Gehört zu LS 4 der Einheit „Schadensfall Vereinsheim“: Ein FI ist doch schon drin? Hier übst du mit eigenen Beispielen und Zahlen.`
 };
 
 /* ---------- Lernziele (Handlungskompetenzmatrix) ---------- */
@@ -237,8 +260,30 @@ const ZIELE_T = {ld:[
  ["IB2","zeichnen den Fehlerstromkreis in eine Anlage ein und erstellen das Ersatzschaltbild."],
  ["IC2","wenden vor jeder Arbeit die fünf Sicherheitsregeln an und begründen, warum keine Regel ausgelassen werden darf."],
  ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+],ns:[
+ ["IA1","nennen die Bedeutung der Buchstaben und den Mindestquerschnitt des PEN."],
+ ["IA2","unterscheiden TN-C, TN-S, TN-C-S, TT und IT und erklären die Gefahr beim PEN-Bruch."],
+ ["IA3","berechnen Fehlerstrom und Fehlerspannung im TN- und TT-System."],
+ ["IB2","verfolgen den Weg des Fehlerstroms im Schaltbild."],
+ ["IC2","halten die Regeln zur Aufteilung des PEN ein."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+],ab:[
+ ["IA1","nennen die Abschaltzeiten und die Auslösefaktoren der LS-Schalter."],
+ ["IA2","erklären die beiden Auslöser und die 2/3-Regel für Messwerte."],
+ ["IA3","berechnen I<sub>a</sub> und Z<sub>S</sub> und weisen die Abschaltung nach."],
+ ["IB2","wählen die richtige Messstelle und grenzen die Ursache bei zu großem Messwert ein."],
+ ["IC3","begründen gegenüber dem Kunden, warum ein größerer LS-Schalter keine Lösung ist."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
+],rcd:[
+ ["IA1","nennen Auslösebereich, RCD-Typen und Einsatz des RCD mit 30 mA."],
+ ["IA2","erklären, wann ein RCD auslöst und wann nicht."],
+ ["IA3","weisen R<sub>A</sub> · I<sub>ΔN</sub> ≤ 50 V nach und planen eine selektive Staffelung."],
+ ["IB2","wählen das passende Prüfmittel und deuten das Ergebnis."],
+ ["IC2","erkennen Gefahren, vor denen ein RCD nicht schützt."],
+ ["IC3","lehnen das Überbrücken oder Vergrößern eines RCD begründet ab."],
+ ["IIB2","schätzen ihren Lernstand mit Karteikasten, Quiz und Punktmatrix selbst ein und wählen passende Übungen."]
 ]};
-const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (berechnen, übertragen)",IB2:"Können einüben (einzeichnen, Ersatzschaltbild)",IC2:"Sicher und verantwortungsvoll handeln",IC3:"Sich positionieren, begründet entscheiden",IIB2:"Lernstand selbst einschätzen"};
+const KOORD={IA1:"Wissen wiedergeben (nennen, zuordnen)",IA2:"Wissen erklären und begründen",IA3:"Wissen anwenden (berechnen, übertragen)",IB2:"Können einüben (einzeichnen, messen, prüfen)",IC2:"Sicher und verantwortungsvoll handeln",IC3:"Sich positionieren, begründet entscheiden",IIB2:"Lernstand selbst einschätzen"};
 
 /* ---------- Hilfsfunktionen ---------- */
 const $ = s => document.querySelector(s);
@@ -1337,11 +1382,197 @@ Object.assign(QUIZ,{
  ]
 });
 
-const SEITEN = [["start","🗺️ Übersicht LF 5"],["ld","🍳 Leitungen dimensionieren"],["gf","⚠️ Gefahren und Sicherheit"],["fs","🧩 Fehlerstromkreis-Trainer"],["arena","🎮 Arena"],["info","ℹ️ So lernst du"]];
+/* =========================================================
+   THEMEN 3 BIS 5: NETZSYSTEME, ABSCHALTBEDINGUNGEN, RCD (Stand 24.12.2026)
+   ========================================================= */
+const IA_F={B:5,C:10,D:20};
+/* ---------- Netzbild: System und Fehlerweg ---------- */
+function netzBild(sys,weg){
+ const tt=sys==="TT", it=sys==="IT", c=sys==="TN-C", cs=sys==="TN-C-S", s=sys==="TN-S", yL=50,yN=95,yP=135;
+ const li=(p,f="#000",w=2.4,d="")=>`<polyline points="${p.map(x=>x.join(",")).join(" ")}" fill="none" stroke="${f}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+ const GG="#2e7d32",BL="#1565c0",tx=(x,y,t,f="#000",a="middle",g=13)=>`<text x="${x}" y="${y}" font-size="${g}" fill="${f}" text-anchor="${a}">${t}</text>`;
+ let g=`<rect x="14" y="30" width="96" height="125" rx="6" fill="#f5f7fa" stroke="#546e7a"/>${tx(62,22,"Transformator","#37474f")}<path d="M62 ${yL} a7.5 7.5 0 0 1 0 15 a7.5 7.5 0 0 1 0 15 a7.5 7.5 0 0 1 0 15" fill="none" stroke="#000" stroke-width="2.4"/>`;
+ g+=`<rect x="250" y="18" width="340" height="215" rx="6" fill="none" stroke="#90a4ae" stroke-dasharray="6 5"/>${tx(582,36,"Gebäude","#546e7a","end")}`;
+ g+=li([[62,yL],[490,yL],[490,72]])+tx(135,yL-7,"L1");
+ if(it) g+=li([[62,yN],[62,165]])+RV(62,188,"","start",36,16)+tx(76,185,"offen oder","#37474f","start",11)+tx(76,199,"hochohmig","#37474f","start",11)+li([[62,206],[62,230]])+ERDE(62,230);
+ else g+=li([[62,yN],[62,170]],tt?"#000":GG)+RV(62,190,"","start",36,16)+tx(76,195,"R<tspan font-size='10' dy='4'>B</tspan>","#000","start")+li([[62,208],[62,230]])+ERDE(62,230);
+ g+=`<rect x="450" y="62" width="110" height="98" rx="4" fill="#fff" stroke="#37474f" stroke-width="2.6"/>${tx(505,176,"Gerät","#37474f")}<rect x="482" y="72" width="16" height="42" fill="#fff" stroke="#000" stroke-width="2"/>`;
+ const nEnd=[[490,114],[490,126],[435,126],[435,yN]];
+ if(c){ g+=li([[62,yN],[435,yN]],GG,3)+tx(160,yN-6,"PEN",GG)+li(nEnd,GG,3)+li([[435,126],[435,150],[450,150]],GG,3)+`<circle cx="435" cy="126" r="4" fill="${GG}"/>`+tx(428,146,"Brücke",GG,"end",12); }
+ else if(cs){ g+=li([[62,yN],[300,yN]],GG,3)+tx(160,yN-6,"PEN",GG)+`<circle cx="300" cy="${yN}" r="5" fill="${GG}"/>`+tx(300,yN+44,"","#000")+li([[300,yN],[435,yN]],BL)+tx(370,yN-6,"N",BL)+li(nEnd,BL)+li([[300,yN],[300,150],[450,150]],GG)+tx(370,144,"PE",GG)+tx(292,yN+20,"Aufteilung",GG,"end",12); }
+ else if(s){ g+=li([[62,yN],[435,yN]],BL)+tx(160,yN-6,"N",BL)+li(nEnd,BL)+li([[62,yN],[80,150],[450,150]],GG)+tx(160,144,"PE",GG); }
+ else { g+=li([[62,yN],[435,yN]],it?"#90a4ae":BL,2.4,it?"5 4":"")+tx(it?200:160,yN-6,it?"N (falls vorhanden)":"N",it?"#607d8b":BL)+li(nEnd,it?"#90a4ae":BL,2.4,it?"5 4":"")+li([[540,160],[540,176]],GG)+RV(540,196,"","start",36,16)+tx(526,200,it?"R<tspan font-size='10' dy='4'>A</tspan>":"R<tspan font-size='10' dy='4'>A</tspan>","#000","end")+li([[540,214],[540,230]])+ERDE(540,230)+tx(548,172,"PE",GG,"start",12); }
+ g+=BODEN(20,600,252);
+ if(weg){ g+=BLITZ(498,72,556,84); const R="#C62828";
+  const W={ "TN-C":[[62,yL],[490,yL],[530,78],[556,150],[435,150],[435,yN],[62,yN],[62,yL]], "TN-S":[[62,yL],[490,yL],[530,78],[556,150],[80,150],[62,yN],[62,yL]], "TN-C-S":[[62,yL],[490,yL],[530,78],[556,150],[300,150],[300,yN],[62,yN],[62,yL]], TT:[[62,yL],[490,yL],[530,78],[540,160],[540,244],[62,244],[62,yL]] };
+  if(it) g+=tx(310,275,"Erster Fehler: kein geschlossener Stromkreis, es fließt fast kein Strom.",R,"middle",13); else g+=FLUSS(W[sys].map(p=>[p[0]+3,p[1]+3]))+tx(310,275,"rot: Weg des Fehlerstroms bei Körperschluss",R,"middle",13);
+ }
+ return `<svg class="szene" viewBox="0 0 620 285" style="max-width:700px" role="img" aria-label="Netzsystem ${sys}${weg?" mit Fehlerstromweg":""}">${g}</svg>`;
+}
+const NZ_INFO={
+ "TN-C":["N und PE sind ein gemeinsamer Leiter, der <b>PEN</b>.","Steht oft in Altbauten als „klassische Nullung“. Bricht der PEN, steht das Gehäuse eines eingeschalteten Geräts unter Spannung."],
+ "TN-S":["N und PE sind ab dem Transformator <b>getrennt</b>.","Der Betriebsstrom fließt nur über den N. Übersichtlich, aber eine Ader mehr."],
+ "TN-C-S":["Bis zum Verteiler gibt es einen <b>PEN</b>, danach N und PE <b>getrennt</b>.","Das häufigste System in Wohngebäuden. Nach der Aufteilung nie wieder verbinden."],
+ TT:["Die Gehäuse haben einen <b>eigenen Erder</b> R<sub>A</sub>. N und PE sind nicht verbunden.","Der Fehlerstrom läuft durch das Erdreich zurück und ist klein. Deshalb schaltet ein RCD ab."],
+ IT:["Der Transformator ist gegen Erde <b>isoliert</b> oder hochohmig geerdet.","Beim ersten Fehler läuft die Anlage weiter, ein Wächter meldet ihn. Einsatz zum Beispiel im Operationssaal."]
+};
+let NZ=null;
+function netzExplorer(ziel){NZ={ziel,s:"TN-C-S",w:false};nzZ();}
+function nzZ(){$("#"+NZ.ziel).innerHTML=`<div class="regler">${Object.keys(NZ_INFO).map(k=>`<button class="btn ${k===NZ.s?"":"zweit"}" onclick="NZ.s='${k}';nzZ()">${k}</button>`).join("")}</div>${netzBild(NZ.s,NZ.w)}
+ <p><button class="btn zweit" onclick="NZ.w=!NZ.w;nzZ()">${NZ.w?"Fehlerweg ausblenden":"⚡ Körperschluss einschalten"}</button></p><div class="hinweis"><b>${NZ.s}:</b> ${NZ_INFO[NZ.s][0]}<br>${NZ_INFO[NZ.s][1]}</div>`;}
+/* ---------- Zuordnungs-Trainer (Knöpfe) ---------- */
+let WT=null;
+function wahlTrainerBau(id,titel,frage,antw,F){return function(ziel){const f=wahl(F);WT={id,f,ziel,fertig:false};const st=stand.trainer[id]||{r:0,n:0,serie:0};
+ $("#"+ziel).innerHTML=`<h3>🔎 ${titel}</h3><p class="klein">${frage}</p><div class="frage">${f[0]}</div>${f[3]?`<div style="max-width:560px">${f[3]()}</div>`:""}<div class="regler">${antw.map(n=>`<button class="btn zweit" onclick="wtWahl(this,'${n}')">${n}</button>`).join("")}</div><div id="wtfb"></div><p><button class="btn" onclick="${id}Trainer('${ziel}')">Neue Aufgabe ↻</button></p><p class="klein">Richtig: ${st.r} von ${st.n} · Serie: ${st.serie} ${st.serie>=5?"🏅":""}</p>`;};}
+function wtWahl(b,n){if(WT.fertig)return;WT.fertig=true;const ok=n===WT.f[1],st=stand.trainer[WT.id]||{r:0,n:0,serie:0};st.n++;if(ok){st.r++;st.serie++;}else st.serie=0;stand.trainer[WT.id]=st;sichern();gmTrainer(WT.id,ok,ok?GM.TRAINER:0,st.serie);
+ b.style.background=ok?"var(--gruen)":"var(--rot)";b.style.color="#fff";$("#wtfb").innerHTML=`<div class="feedback ${ok?"ok":"nein"}"><b>${ok?"Richtig!":"Richtig wäre: "+WT.f[1]+"."}</b> ${WT.f[2]}</div>`;}
+var nwTrainer=wahlTrainerBau("nw","Netzsystem erkennen","Welches Netzsystem liegt vor?",["TN-C","TN-S","TN-C-S","TT","IT"],[
+ ["Zwei Adern bis zur Steckdose. In der Steckdose ist eine Brücke zum Schutzkontakt.","TN-C","Klassische Nullung: Der PEN übernimmt beide Aufgaben."],
+ ["Vom Hausanschluss kommen L1, L2, L3 und PEN. Im Verteiler gibt es eine N- und eine PE-Schiene mit einer Brücke.","TN-C-S","Erst gemeinsam, dann getrennt."],
+ ["Vom Hausanschluss kommen L1, L2, L3 und N. Der Schutzleiter führt zu einem Staberder neben dem Haus.","TT","Eigener Erder für die Gehäuse, keine Verbindung zum N."],
+ ["Im Operationssaal versorgt ein Trenntransformator die Steckdosen. Ein Gerät überwacht die Isolation.","IT","Isolierte Stromquelle, der erste Fehler wird nur gemeldet."],
+ ["Ein Betrieb hat einen eigenen Transformator. Schon dort beginnen N und PE als getrennte Leiter.","TN-S","Getrennt vom Transformator an."],
+ ["Welches System zeigt das Bild?","TN-C","Ein PEN bis zum Gerät.",()=>netzBild("TN-C")],["Welches System zeigt das Bild?","TN-S","N und PE getrennt ab dem Transformator.",()=>netzBild("TN-S")],
+ ["Welches System zeigt das Bild?","TN-C-S","Aufteilung des PEN im Gebäude.",()=>netzBild("TN-C-S")],["Welches System zeigt das Bild?","TT","Eigener Erder am Gerät.",()=>netzBild("TT")],["Welches System zeigt das Bild?","IT","Der Transformator ist nicht direkt geerdet.",()=>netzBild("IT")]]);
+const OHM=(x,n=2)=>fx(x,n)+" Ω";
+const FSL_AUFG={
+ tn:()=>{const z=wahl([.42,.55,.65,.74,.86,.95,1.05,1.24,1.38]);return {text:`TN-System, U₀ = 230 V. Die Schleifenimpedanz beträgt Z<sub>S</sub> = ${OHM(z)}. Berechne den Fehlerstrom I<sub>F</sub>.`,l:230/z,nk:1,einheit:"A",hilfen:["I<sub>F</sub> = U₀ / Z<sub>S</sub>"],loes:`I<sub>F</sub> = 230 V / ${OHM(z)} = ${fx(230/z,1)} A`};},
+ tt:()=>{const a=wahl([18,24,31,44,58,72,95]),b=wahl([1,2,3]);return {text:`TT-System, U₀ = 230 V, R<sub>A</sub> = ${a} Ω, R<sub>B</sub> = ${b} Ω. Der Leitungswiderstand wird vernachlässigt. Berechne den Fehlerstrom I<sub>F</sub>.`,l:230/(a+b),nk:2,einheit:"A",hilfen:["Im TT-System liegen R<sub>A</sub> und R<sub>B</sub> in Reihe.","I<sub>F</sub> = U₀ / (R<sub>A</sub> + R<sub>B</sub>)"],loes:`I<sub>F</sub> = 230 V / (${a} Ω + ${b} Ω) = ${fx(230/(a+b),2)} A`};},
+ uf:()=>{const a=wahl([18,24,31,44,58,72]),b=wahl([1,2,3]);return {text:`TT-System, U₀ = 230 V, R<sub>A</sub> = ${a} Ω, R<sub>B</sub> = ${b} Ω. Wie groß ist die Spannung am Gehäuse, solange niemand abschaltet?`,l:230*a/(a+b),nk:0,einheit:"V",hilfen:["Spannungsteiler: Am Gehäuse liegt die Spannung an R<sub>A</sub>.","U<sub>F</sub> = U₀ · R<sub>A</sub> / (R<sub>A</sub> + R<sub>B</sub>)"],loes:`U<sub>F</sub> = 230 V · ${a} / ${a+b} = ${fx(230*a/(a+b),0)} V`};}
+};
+var fslTrainer=ldTrainerBau("fsl","Fehlerschleife",FSL_AUFG);
+const lsW=()=>wahl(["B","B","C"])+wahl([6,10,13,16,20,25]);
+const iaV=t=>IA_F[t[0]]*+t.slice(1);
+const ZS_AUFG={
+ ia:()=>{const t=wahl(["B","C","D"])+wahl([6,10,13,16,20,25,32]);return {text:`Wie groß ist der Abschaltstrom I<sub>a</sub> eines LS-Schalters ${t}?`,l:iaV(t),nk:0,einheit:"A",hilfen:["B: 5 · I<sub>n</sub> · C: 10 · I<sub>n</sub> · D: 20 · I<sub>n</sub>"],loes:`I<sub>a</sub> = ${IA_F[t[0]]} · ${t.slice(1)} A = ${iaV(t)} A`};},
+ zs:()=>{const zv=wahl([.25,.3,.38,.48,.52,.6]),l=wahl([12,17,21,26,31,38,44]),q=wahl([1.5,2.5,4]),z=zv+2*l/(KAPPA*q);return {text:`Bis zum Verteiler sind es Z<sub>V</sub> = ${OHM(zv)}. Dahinter liegen ${l} m Leitung mit ${mm(q)} Cu, κ = 56 m/(Ω·mm²). Berechne Z<sub>S</sub>.`,l:z,nk:2,einheit:"Ω",hilfen:["Hin- und Rückweg: L und PE sind zusammen 2 · l lang.","Z<sub>S</sub> = Z<sub>V</sub> + 2 · l / (κ · A)"],loes:`Z<sub>S</sub> = ${OHM(zv)} + 2 · ${l} m / (56 · ${de(q,1)} mm²) = ${OHM(zv)} + ${OHM(2*l/(KAPPA*q))} = ${OHM(z)}`};}
+};
+var zsTrainer=ldTrainerBau("zs","Abschaltstrom und Schleifenimpedanz",ZS_AUFG);
+const NA_AUFG={
+ re:()=>{const t=lsW();return {text:`Stromkreis mit LS-Schalter ${t}, U₀ = 230 V. Wie groß darf die <b>gerechnete</b> Schleifenimpedanz höchstens sein?`,l:230/iaV(t),nk:2,einheit:"Ω",hilfen:["Z<sub>S</sub> ≤ U₀ / I<sub>a</sub>",`I<sub>a</sub> = ${iaV(t)} A`],loes:`Z<sub>S</sub> ≤ 230 V / ${iaV(t)} A = ${OHM(230/iaV(t))}`};},
+ me:()=>{const t=lsW();return {text:`Stromkreis mit LS-Schalter ${t}, U₀ = 230 V. Wie groß darf der <b>Messwert</b> der Schleifenimpedanz höchstens sein?`,l:2/3*230/iaV(t),nk:2,einheit:"Ω",hilfen:["Für Messwerte gilt die strengere Grenze.","Z<sub>S</sub> ≤ 2/3 · U₀ / I<sub>a</sub>",`I<sub>a</sub> = ${iaV(t)} A`],loes:`Z<sub>S</sub> ≤ 2/3 · 230 V / ${iaV(t)} A = ${OHM(2/3*230/iaV(t))}`};}
+};
+var naTrainer=ldTrainerBau("na","Grenzwerte der Schleifenimpedanz",NA_AUFG);
+/* ---------- LS-Kennlinie als Schieber ---------- */
+let KE=null;
+function kennExplorer(ziel){KE={ziel,t:"B",n:16,i:40};keZ();}
+function keZ(){const {t,n,i}=KE,U={B:[3,5],C:[5,10],D:[10,20]}[t],a=U[0]*n,b=U[1]*n;
+ const r=i<=1.13*n?["hinweis","löst nicht aus",`Bis 1,13 · I<sub>n</sub> = ${fx(1.13*n,1)} A bleibt er eingeschaltet.`]:i<=a?["hinweis","Bimetall, langsam",`Überlast: Er schaltet nach Sekunden bis Minuten ab. Für den Fehlerschutz ist das zu langsam. Zwischen 1,13 und 1,45 · I<sub>n</sub> kann es über eine Stunde dauern.`]:i<b?["merke","kann sofort auslösen",`Zwischen ${a} A und ${b} A darf er sofort auslösen, muss aber nicht.`]:["feedback ok","löst sicher sofort aus",`Ab ${b} A schaltet der Magnetauslöser in weniger als 0,1 s ab. Das ist I<sub>a</sub>.`];
+ const mx=t==="D"?700:400,X=v=>30+Math.min(v,mx)/mx*560;
+ $("#"+KE.ziel).innerHTML=`<div class="regler">${["B","C","D"].map(k=>`<button class="btn ${k===t?"":"zweit"}" onclick="KE.t='${k}';KE.i=Math.min(KE.i,KE.t==='D'?700:400);keZ()">Typ ${k}</button>`).join("")} ${[10,16,20,32].map(k=>`<button class="btn ${k===n?"":"zweit"}" onclick="KE.n=${k};keZ()">${k} A</button>`).join("")}</div>
+ <p><label>Strom: <input type="range" min="5" max="${mx}" step="5" value="${Math.min(i,mx)}" oninput="KE.i=+this.value;document.getElementById('kewert').textContent=this.value+' A'" onchange="keZ()" style="width:min(420px,70%)"></label> <b id="kewert">${i} A</b></p>
+ <svg class="szene" viewBox="0 0 620 110" style="max-width:700px"><rect x="30" y="40" width="${X(a)-30}" height="26" fill="#fff3e0"/><rect x="${X(a)}" y="40" width="${X(b)-X(a)}" height="26" fill="#ffe082"/><rect x="${X(b)}" y="40" width="${590-X(b)}" height="26" fill="#a5d6a7"/><text x="${X(a)}" y="84" font-size="12" text-anchor="middle">${a} A</text><text x="${X(b)}" y="84" font-size="12" text-anchor="middle">${b} A</text><text x="590" y="100" font-size="12" text-anchor="end" fill="#546e7a">Strom →</text><text x="${(X(b)+590)/2}" y="57" font-size="12" text-anchor="middle">${X(b)<470?"löst sicher sofort aus":"sicher"}</text><line x1="${X(i)}" y1="26" x2="${X(i)}" y2="72" stroke="#C62828" stroke-width="3"/><text x="${X(i)}" y="20" font-size="13" text-anchor="middle" fill="#C62828">${i} A</text></svg>
+ <div class="${r[0]}"><b>${t}${n} bei ${i} A: ${r[1]}.</b> ${r[2]}</div>`;}
+/* ---------- RCD ---------- */
+let RX=null;
+function rcdExplorer(ziel){RX={ziel,n:30,h:8000,z:7980};rxZ();}
+function rxZ(){const d=RX.h-RX.z,n=RX.n,r=d>=n?["feedback nein","muss auslösen"]:d>n/2?["merke","kann auslösen"]:["feedback ok","darf nicht auslösen"],A=x=>fx(x/1000,3)+" A";
+ $("#"+RX.ziel).innerHTML=`<div class="regler">${[10,30,100,300,500].map(k=>`<button class="btn ${k===n?"":"zweit"}" onclick="RX.n=${k};rxZ()">${k} mA</button>`).join("")}</div>
+ <p><label>Strom, der am N vorbei abfließt: <input type="range" min="0" max="600" step="5" value="${d}" oninput="document.getElementById('rxw').textContent=this.value+' mA'" onchange="RX.z=RX.h-(+this.value);rxZ()" style="width:min(380px,65%)"></label> <b id="rxw">${d} mA</b></p>
+ <svg class="szene" viewBox="0 0 620 190" style="max-width:700px"><rect x="230" y="30" width="70" height="110" rx="26" fill="none" stroke="#6d4c41" stroke-width="10"/><text x="265" y="20" font-size="13" text-anchor="middle">Summenstromwandler</text><line x1="40" y1="60" x2="520" y2="60" stroke="#000" stroke-width="3"/><line x1="40" y1="110" x2="520" y2="110" stroke="#1565c0" stroke-width="3"/><line x1="520" y1="60" x2="520" y2="70" stroke="#000" stroke-width="3"/><rect x="511" y="70" width="18" height="30" fill="#fff" stroke="#000" stroke-width="2"/><line x1="520" y1="100" x2="520" y2="110" stroke="#1565c0" stroke-width="3"/><text x="120" y="50" font-size="13" text-anchor="middle">hin: ${A(RX.h)}</text><text x="120" y="130" font-size="13" text-anchor="middle" fill="#1565c0">zurück: ${A(RX.z)}</text>${d?`<polyline points="520,85 570,85 570,165" fill="none" stroke="#C62828" stroke-width="3"/>${ERDE(570,165)}<text x="558" y="150" font-size="13" text-anchor="end" fill="#C62828">Differenz: ${d} mA</text>`:""}</svg>
+ <div class="${r[0]}"><b>RCD ${n} mA bei ${d} mA: ${r[1]}.</b> ${d>=50&&d<n?"Durch einen Menschen wäre dieser Strom schon lebensgefährlich.":"Bis zur Hälfte von I<sub>ΔN</sub> bleibt er an, ab I<sub>ΔN</sub> muss er abschalten."}</div>`;}
+var rwTrainer=wahlTrainerBau("rw","RCD-Fälle","Der RCD hat 30 mA und funktioniert. Verfolge den Rückweg des Stroms.",["löst aus","löst nicht aus"],[
+ ["Ein Wasserkocher hat Körperschluss, der Schutzleiter ist in Ordnung.","löst aus","Der Fehlerstrom fließt über den PE am Wandler vorbei."],["Am selben Stromkreis laufen Heizlüfter und Bügeleisen, zusammen 19 A.","löst nicht aus","Überlast: Hin- und Rückstrom sind gleich. Der LS-Schalter ist zuständig."],
+ ["In einer Leuchte berühren sich L und N.","löst nicht aus","Kurzschluss: kein Unterschied zwischen Hin- und Rückstrom."],["Eine Heckenschere schneidet das Kabel an, die Person berührt den L und steht auf dem Rasen, 90 mA fließen.","löst aus","90 mA fließen durch Körper und Erde zurück."],
+ ["Jemand steht auf einer Isoliermatte und berührt L und N gleichzeitig.","löst nicht aus","Der Strom kommt vollständig über den N zurück. Lebensgefahr trotz RCD!"],["Durch feuchte Isolierung fließen 8 mA zum PE.","löst nicht aus","8 mA liegen unter der Hälfte von 30 mA."],
+ ["Durch feuchte Isolierung fließen 45 mA zum PE.","löst aus","45 mA sind mehr als 30 mA."],["Der N-Leiter vor dem RCD ist unterbrochen, die Geräte laufen nicht.","löst nicht aus","Es fließt kein Strom, also auch keine Differenz."]]);
+const RT_AUFG={
+ u:()=>{const a=wahl([22,35,56,64,88,105,130]),n=wahl([30,100,300]);return {text:`TT-System: R<sub>A</sub> = ${a} Ω, RCD mit I<sub>ΔN</sub> = ${n} mA. Berechne R<sub>A</sub> · I<sub>ΔN</sub>.`,l:a*n/1000,nk:2,einheit:"V",hilfen:[`${n} mA = ${de(n/1000,3)} A`,"Vergleiche das Ergebnis danach mit 50 V."],loes:`${a} Ω · ${de(n/1000,3)} A = ${fx(a*n/1000,2)} V ${a*n/1000<=50?"≤ 50 V: Bedingung erfüllt":"> 50 V: nicht erfüllt"}`};},
+ r:()=>{const n=wahl([10,100,500]);return {text:`TT-System: Wie groß darf R<sub>A</sub> bei einem RCD mit I<sub>ΔN</sub> = ${n} mA höchstens sein?`,l:50000/n,nk:0,einheit:"Ω",hilfen:["R<sub>A</sub> · I<sub>ΔN</sub> ≤ 50 V","R<sub>A</sub> = 50 V / I<sub>ΔN</sub>"],loes:`R<sub>A</sub> = 50 V / ${de(n/1000,3)} A = ${de(50000/n,0)} Ω`};},
+ k:()=>{const rk=1000,st=wahl([300,600,900,1300,2100]),b=wahl([1,2,3]);return {text:`Ein Mensch berührt den Außenleiter: U₀ = 230 V, R<sub>K</sub> = 1000 Ω, R<sub>St</sub> = ${st} Ω, R<sub>B</sub> = ${b} Ω. Wie groß ist der Körperstrom?`,l:230/(rk+st+b)*1000,nk:1,einheit:"mA",hilfen:["Alle drei Widerstände liegen in Reihe.","I<sub>K</sub> = U₀ / (R<sub>K</sub> + R<sub>St</sub> + R<sub>B</sub>)"],loes:`I<sub>K</sub> = 230 V / ${rk+st+b} Ω = ${fx(230/(rk+st+b)*1000,1)} mA. Ein RCD mit 30 mA muss auslösen, einer mit 500 mA darf nicht.`};}
+};
+var rtTrainer=ldTrainerBau("rt","RCD im TT-System",RT_AUFG);
+
+Object.assign(INFO,{
+ns1:()=>`<p>Das Netzsystem sagt dir, <b>welchen Weg der Fehlerstrom nimmt</b>. Wähle ein System und schalte danach den Körperschluss ein:</p><div id="viz"></div>
+ <table><tr><th>Stelle</th><th>Buchstabe</th><th>Bedeutung</th></tr><tr><td>1. Stromquelle</td><td>T</td><td>direkt geerdet (terra)</td></tr><tr><td></td><td>I</td><td>isoliert</td></tr><tr><td>2. Gehäuse</td><td>N</td><td>mit dem geerdeten Sternpunkt verbunden</td></tr><tr><td></td><td>T</td><td>eigener Erder</td></tr><tr><td>3. N und PE</td><td>C</td><td>gemeinsam (combined): PEN</td></tr><tr><td></td><td>S</td><td>getrennt (separated)</td></tr></table>${TB("Netzsysteme")}`,
+ns2:()=>`<p>Der <b>PEN</b> ist Neutralleiter und Schutzleiter in einem. Er ist grün-gelb, an den Enden zusätzlich blau markiert.</p>${netzBild("TN-C-S")}
+ <div class="merke"><b>Regeln für die Aufteilung:</b> Der PEN braucht mindestens 10 mm² Cu oder 16 mm² Al. Er wird an <b>einer</b> Stelle aufgeteilt. Danach dürfen N und PE nie wieder verbunden werden.</div>
+ <h3>Warum ist ein PEN-Bruch so gefährlich?</h3><p>Bei der klassischen Nullung ist der Schutzkontakt in der Steckdose mit dem PEN verbunden. Reißt der PEN davor ab, kommt die Spannung vom Außenleiter <b>über das eingeschaltete Gerät</b> und die Brücke auf das Gehäuse. Das Gerät ist heil, die Sicherung bleibt drin, das Gerät läuft nur nicht.</p>
+ <div class="hinweis">Nach der Aufteilung ist ein unterbrochener N in einem Wechselstromkreis weniger gefährlich: Das Gerät geht aus, das Gehäuse bleibt über den eigenen PE geerdet.</div>${TB("PEN-Leiter")}`,
+ns3:()=>`<p>Bei einem <b>Körperschluss</b> berührt der Außenleiter das Gehäuse. Der Strom fließt im Kreis: Transformator, Außenleiter, Fehlerstelle, Rückweg, Transformator. Das ist die <b>Fehlerschleife</b>.</p>
+ <table><tr><th></th><th>TN-System</th><th>TT-System</th></tr><tr><td>Rückweg</td><td>PE und PEN aus Kupfer</td><td>Anlagenerder, Erdreich, Betriebserder</td></tr><tr><td>Schleife</td><td>etwa 0,3 bis 2 Ω</td><td>oft 10 bis über 100 Ω</td></tr><tr><td>Fehlerstrom</td><td>einige hundert Ampere</td><td>wenige Ampere</td></tr><tr><td>Abschaltung</td><td>LS-Schalter oder RCD</td><td>RCD</td></tr></table>
+ <div class="merke"><b>I<sub>F</sub> = U₀ / Z<sub>S</sub></b> &nbsp; Beispiel TN: 230 V / 0,50 Ω = 460 A. Beispiel TT mit R<sub>A</sub> = 76 Ω und R<sub>B</sub> = 1 Ω: 230 V / 77 Ω = 2,99 A.</div>
+ <p>Im TT-Beispiel liegen am Gehäuse 2,99 A · 76 Ω ≈ 227 V. Ein B16 merkt davon nichts, denn 3 A sind weniger als sein Bemessungsstrom.</p>${netzBild("TT",true)}${TB("Fehlerschleife")}`,
+ab1:()=>`<p>Nach einem Körperschluss muss die Spannung schnell weg. Wie schnell, hängt vom Netzsystem ab. Die Werte gelten für U₀ = 230 V Wechselspannung.</p>
+ <table><tr><th>Stromkreis</th><th>TN</th><th>TT</th></tr><tr><td>Endstromkreise mit Steckdosen bis 63 A und fest angeschlossene Geräte bis 32 A</td><td><b>0,4 s</b></td><td><b>0,2 s</b></td></tr><tr><td>Verteilungsstromkreise und größere Endstromkreise</td><td>5 s</td><td>1 s</td></tr></table>
+ <div class="merke"><b>Merke:</b> Im TT-System ist die Zeit kürzer, weil am Gehäuse fast die volle Netzspannung liegt.</div>
+ <h3>Drei Dinge gehören zusammen</h3><p>1. der <b>Fehlerstrom</b> I<sub>F</sub>, den die Schleife zulässt · 2. der <b>Abschaltstrom</b> I<sub>a</sub>, den die Schutzeinrichtung braucht · 3. die <b>Zeit</b>. Der Schutz wirkt, wenn I<sub>F</sub> mindestens so groß ist wie I<sub>a</sub>.</p>${TB("Abschaltzeiten")}`,
+ab2:()=>`<p>Ein LS-Schalter hat zwei Auslöser: Das <b>Bimetall</b> reagiert langsam auf Überlast, der <b>Magnetauslöser</b> sofort auf hohe Ströme. Verschiebe den Strom:</p><div id="viz"></div>
+ <table><tr><th>Typ</th><th>sofort möglich ab</th><th>sicher sofort (I<sub>a</sub>)</th><th>Einsatz</th></tr><tr><td>B</td><td>3 · I<sub>n</sub></td><td>5 · I<sub>n</sub></td><td>Steckdosen, Licht</td></tr><tr><td>C</td><td>5 · I<sub>n</sub></td><td>10 · I<sub>n</sub></td><td>Motoren, viele Leuchten</td></tr><tr><td>D</td><td>10 · I<sub>n</sub></td><td>20 · I<sub>n</sub></td><td>sehr hohe Einschaltströme</td></tr></table>
+ <div class="hinweis"><b>Schmelzsicherung gG:</b> Hier gibt es keinen festen Faktor. Lies I<sub>a</sub> für 0,4 s oder 5 s aus der Zeit-Strom-Kennlinie oder der Tabelle im Tabellenbuch ab.</div>${TB("Auslösekennlinien von LS-Schaltern")}`,
+ab3:()=>`<p>Alles, was der Fehlerstrom durchfließt, zählt zur <b>Schleifenimpedanz Z<sub>S</sub></b>: das Netz bis zum Verteiler (Z<sub>V</sub>), der Außenleiter und der Schutzleiter.</p>
+ <div class="merke"><b>Z<sub>S</sub> = Z<sub>V</sub> + 2 · l / (κ · A)</b> &nbsp; Die 2 steht für Hinweg (L) und Rückweg (PE). Bei Cu rechnen wir mit κ = 56 m/(Ω·mm²).</div>
+ <p><b>Beispiel:</b> Z<sub>V</sub> = 0,33 Ω, 24 m, 1,5 mm²: Z<sub>S</sub> = 0,33 Ω + 48 / 84 Ω = 0,33 Ω + 0,57 Ω = <b>0,90 Ω</b>.</p>
+ <table><tr><th>Änderung</th><th>Z<sub>S</sub></th></tr><tr><td>längere Leitung</td><td>größer</td></tr><tr><td>größerer Querschnitt</td><td>kleiner</td></tr><tr><td>lockere Klemme im PE</td><td>größer</td></tr></table>
+ <div class="hinweis">Gemessen wird immer an der <b>entferntesten</b> Stelle. Passt der Wert dort, passt er überall.</div>${TB("Schleifenimpedanz")}`,
+ab4:()=>`<p>Jetzt kommt der Nachweis. Es gibt zwei Grenzen, je nachdem, woher dein Wert stammt.</p>
+ <table><tr><th>Dein Wert ist …</th><th>Bedingung</th><th>Beispiel B32, I<sub>a</sub> = 160 A</th></tr><tr><td>gerechnet</td><td>Z<sub>S</sub> ≤ U₀ / I<sub>a</sub></td><td>1,44 Ω</td></tr><tr><td>gemessen</td><td>Z<sub>S</sub> ≤ 2/3 · U₀ / I<sub>a</sub></td><td>0,96 Ω</td></tr></table>
+ <div class="merke"><b>Warum 2/3?</b> Bei der Messung ist die Leitung kalt. Im Betrieb wird sie warm, ihr Widerstand steigt. Der Abschlag gleicht das und die Messabweichung aus.</div>
+ <h3>Nicht bestanden, was nun?</h3><p>Zuerst die Ursache suchen: Klemmen und Schutzleiter prüfen. Sonst I<sub>a</sub> verkleinern (Typ B statt C, wenn der Einschaltstrom passt), Z<sub>S</sub> verkleinern (größerer Querschnitt) oder einen RCD einsetzen.</p>
+ <div class="feedback nein">Nie einen größeren LS-Schalter einbauen: I<sub>a</sub> steigt, und die Leitung ist bei Überlast nicht mehr geschützt.</div>${TB("Schutz durch automatische Abschaltung")}`,
+rc1:()=>`<p>Ein <b>RCD</b> (Fehlerstrom-Schutzeinrichtung, früher FI) vergleicht Hin- und Rückstrom. Alles, was nicht über den N zurückkommt, ist Differenzstrom. Probiere es aus:</p><div id="viz"></div>
+ <div class="merke"><b>Merke:</b> Bis 0,5 · I<sub>ΔN</sub> darf er nicht auslösen, ab I<sub>ΔN</sub> muss er auslösen. Dazwischen kann er.</div>
+ <p>Der RCD begrenzt nicht den Strom, sondern die <b>Zeit</b>. Bei I<sub>ΔN</sub> schaltet ein unverzögerter RCD in höchstens 300 ms ab, beim Fünffachen in höchstens 40 ms.</p>${TB("RCD")}`,
+rc2:()=>`<p>Mit einer Frage löst du jeden Fall: <b>Kommt der ganze Strom über den N zurück?</b></p>
+ <table><tr><th>Fehler</th><th>Rückweg</th><th>RCD</th><th>LS-Schalter</th></tr><tr><td>Körperschluss mit PE</td><td>PE</td><td>löst aus</td><td>im TN-System meist auch</td></tr><tr><td>Mensch berührt L und Erde</td><td>Körper, Erde</td><td>löst aus (30 mA)</td><td>nein</td></tr><tr><td>Mensch berührt L und N, isoliert</td><td>N</td><td><b>nein</b></td><td>nein</td></tr><tr><td>Kurzschluss L gegen N</td><td>N</td><td>nein</td><td>löst aus</td></tr><tr><td>Überlast</td><td>N</td><td>nein</td><td>löst aus</td></tr></table>
+ <div class="merke">Jeder Stromkreis braucht deshalb beides. RCD und LS-Schalter in einem Gerät heißen <b>FI/LS-Schalter</b> (RCBO).</div>
+ <h3>Fehlerschutz und zusätzlicher Schutz</h3><p>Für den <b>Fehlerschutz</b> darf I<sub>ΔN</sub> auch größer sein. Menschen, die direkt einen Außenleiter berühren, schützt nur ein RCD mit <b>höchstens 30 mA</b>. Er ist vorgeschrieben für Steckdosen bis 32 A, für Stromkreise bis 32 A, die bewegliche Geräte im Freien versorgen, und für Beleuchtungsstromkreise in Wohnungen.</p>${TB("zusätzlicher Schutz")}`,
+rc3:()=>`<p>Im TT-System ist der Fehlerstrom für LS-Schalter zu klein. Der RCD übernimmt. Er muss zum Erder passen:</p>
+ <div class="merke"><b>R<sub>A</sub> · I<sub>ΔN</sub> ≤ 50 V</b></div>
+ <p><b>Beispiel:</b> R<sub>A</sub> = 140 Ω und 300 mA: 140 Ω · 0,3 A = 42 V. Die Bedingung ist erfüllt, aber mit wenig Reserve. Bei trockenem oder gefrorenem Boden steigt R<sub>A</sub>.</p>
+ <table><tr><th>I<sub>ΔN</sub></th><th>größter R<sub>A</sub></th></tr><tr><td>30 mA</td><td>1666 Ω</td></tr><tr><td>100 mA</td><td>500 Ω</td></tr><tr><td>300 mA</td><td>166 Ω</td></tr><tr><td>500 mA</td><td>100 Ω</td></tr></table>
+ <div class="hinweis">Höchstwerte immer <b>abrunden</b>, sonst ist die Bedingung knapp verletzt. Milliampere vorher in Ampere umrechnen.</div>${TB("TT-System")}`,
+rc4:()=>`<h3>Selektivität</h3><p>Bei einem Fehler soll nur der RCD direkt davor abschalten. Der vordere RCD braucht dafür <b>beides</b>: das Kennzeichen <b>S</b> (verzögert) und mindestens den dreifachen Bemessungsfehlerstrom.</p>
+ <svg class="szene" viewBox="0 0 620 120" style="max-width:700px"><line x1="20" y1="60" x2="600" y2="60" stroke="#000" stroke-width="3"/><rect x="110" y="25" width="150" height="70" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/><text x="185" y="55" text-anchor="middle" font-size="15">300 mA  S</text><text x="185" y="77" text-anchor="middle" font-size="12">bleibt eingeschaltet</text><rect x="360" y="25" width="150" height="70" rx="6" fill="#ffebee" stroke="#C62828" stroke-width="2"/><text x="435" y="55" text-anchor="middle" font-size="15">30 mA</text><text x="435" y="77" text-anchor="middle" font-size="12">löst aus</text>${BLITZ(560,40,590,82)}</svg>
+ <h3>RCD-Typen</h3><table><tr><th>Typ</th><th>erkennt</th><th>Einsatz</th></tr><tr><td>AC</td><td>nur Wechselfehlerströme</td><td>in Deutschland nicht zulässig</td></tr><tr><td>A</td><td>dazu pulsierende Gleichfehlerströme</td><td>Standard</td></tr><tr><td>F</td><td>dazu Mischfrequenzen</td><td>einphasige Geräte mit Frequenzumrichter</td></tr><tr><td>B</td><td>dazu glatte Gleichfehlerströme</td><td>dreiphasige Umrichter, manche Ladestationen</td></tr></table>
+ <h3>Prüfen</h3><div class="merke">Die <b>Prüftaste</b> prüft nur den RCD selbst. Ob Erder und Schutzleiter in Ordnung sind, zeigt nur die Messung mit dem Installationstester.</div>
+ <p>Löst ein RCD immer wieder aus, ist das eine Warnung: Fehler suchen und die Stromkreise aufteilen. Nie einen RCD mit größerem I<sub>ΔN</sub> einsetzen.</p>${TB("Selektivität")}`
+});
+Object.assign(KARTEN,{
+ns1:[["Was bedeutet der erste Buchstabe T?","Die Stromquelle ist <b>direkt geerdet</b>."],["Was bedeutet der zweite Buchstabe N?","Die Gehäuse sind über einen Leiter mit dem <b>geerdeten Sternpunkt</b> verbunden."],["Was bedeutet der zweite Buchstabe T?","Die Gehäuse haben einen <b>eigenen Erder</b>."],["C oder S: Was ist getrennt?","<b>S</b> = N und PE getrennt, <b>C</b> = gemeinsam als PEN."],["Welches System ist in Wohngebäuden am häufigsten?","<b>TN-C-S</b>"],["Wo setzt man das IT-System ein?","Wo beim ersten Fehler nicht abgeschaltet werden darf, zum Beispiel im <b>Operationssaal</b>."]],
+ns2:[["Wofür steht PEN?","Schutzleiter (PE) und Neutralleiter (N) in <b>einem</b> Leiter."],["Mindestquerschnitt des PEN?","<b>10 mm² Cu</b> oder 16 mm² Al"],["Wie ist der PEN gekennzeichnet?","Grün-gelb, an den Enden zusätzlich <b>blau</b>."],["Was ist nach der Aufteilung verboten?","N und PE wieder zu <b>verbinden</b>."],["Wie kommt beim PEN-Bruch Spannung auf das Gehäuse?","Vom L über das <b>eingeschaltete Gerät</b> und die Brücke in der Steckdose."],["Warum bleibt dabei die Sicherung drin?","Durch den Menschen fließen nur <b>Milliampere</b>."]],
+ns3:[["Was ist die Fehlerschleife?","Der ganze Weg des Fehlerstroms: Transformator, L, Fehlerstelle, Rückweg, Transformator."],["Formel für den Fehlerstrom?","<b>I<sub>F</sub> = U₀ / Z<sub>S</sub></b>"],["Rückweg im TT-System?","Über R<sub>A</sub>, das <b>Erdreich</b> und R<sub>B</sub>."],["Warum hilft der LS-Schalter im TT-System nicht?","Der Fehlerstrom beträgt nur <b>wenige Ampere</b>."],["Kann man TN und TT mit dem Spannungsprüfer unterscheiden?","<b>Nein.</b> L gegen PE zeigt in beiden rund 230 V."]],
+ab1:[["Abschaltzeit Steckdose im TN-System (230 V)?","<b>0,4 s</b>"],["Abschaltzeit Steckdose im TT-System (230 V)?","<b>0,2 s</b>"],["Abschaltzeit Verteilungsstromkreis im TN-System?","<b>5 s</b>"],["Abschaltzeit Verteilungsstromkreis im TT-System?","<b>1 s</b>"],["Wann wirkt der Schutz?","Wenn <b>I<sub>F</sub> ≥ I<sub>a</sub></b> ist."]],
+ab2:[["I<sub>a</sub> bei Typ B?","<b>5 · I<sub>n</sub></b>"],["I<sub>a</sub> bei Typ C?","<b>10 · I<sub>n</sub></b>"],["I<sub>a</sub> bei Typ D?","<b>20 · I<sub>n</sub></b>"],["Welcher Auslöser reagiert auf Überlast?","Das <b>Bimetall</b> (thermisch, langsam)."],["Welcher Auslöser reagiert auf hohe Ströme?","Der <b>Magnetauslöser</b> (sofort)."],["Woher kommt I<sub>a</sub> bei der Schmelzsicherung gG?","Aus der <b>Zeit-Strom-Kennlinie</b> oder dem Tabellenbuch."]],
+ab3:[["Formel für Z<sub>S</sub>?","<b>Z<sub>S</sub> = Z<sub>V</sub> + 2 · l / (κ · A)</b>"],["Warum der Faktor 2?","Der Fehlerstrom fließt durch <b>L und PE</b>."],["Wo misst man Z<sub>S</sub>?","An der <b>entferntesten</b> Stelle des Stromkreises."],["Was passiert mit Z<sub>S</sub> bei größerem Querschnitt?","Sie wird <b>kleiner</b>."],["Was macht eine lockere PE-Klemme?","Z<sub>S</sub> wird größer, die Abschaltung kann <b>zu spät</b> kommen."]],
+ab4:[["Grenze für gerechnete Werte?","Z<sub>S</sub> ≤ <b>U₀ / I<sub>a</sub></b>"],["Grenze für Messwerte?","Z<sub>S</sub> ≤ <b>2/3 · U₀ / I<sub>a</sub></b>"],["Warum gilt für Messwerte 2/3?","Warme Leitungen haben mehr Widerstand, dazu kommt die <b>Messabweichung</b>."],["Messwert zu groß: Was zuerst?","<b>Klemmen und Schutzleiter</b> prüfen, dann neu messen."],["Hilft ein größerer LS-Schalter?","<b>Nein</b>, I<sub>a</sub> steigt und die Leitung ist schlechter geschützt."]],
+rc1:[["Was vergleicht ein RCD?","Den <b>Hinstrom</b> mit dem <b>Rückstrom</b>."],["Wann muss er auslösen?","Ab <b>I<sub>ΔN</sub></b>."],["Bis wohin darf er nicht auslösen?","Bis <b>0,5 · I<sub>ΔN</sub></b>."],["Begrenzt der RCD den Strom?","<b>Nein</b>, nur die Zeit."],["Höchste Auslösezeit bei I<sub>ΔN</sub>?","<b>300 ms</b> (unverzögert)"]],
+rc2:[["Löst ein RCD bei Überlast aus?","<b>Nein.</b> Hin- und Rückstrom sind gleich."],["Löst ein RCD aus, wenn man isoliert L und N berührt?","<b>Nein.</b> Lebensgefahr!"],["Was ist ein FI/LS-Schalter?","RCD und LS-Schalter in <b>einem</b> Gerät (RCBO)."],["Wo sind höchstens 30 mA Pflicht?","<b>Steckdosen bis 32 A</b> Stromkreise bis 32 A für bewegliche Geräte im Freien, Beleuchtung in Wohnungen."],["Warum schützt ein RCD mit 300 mA Menschen nicht?","Er darf bei <b>150 mA</b> noch eingeschaltet bleiben."]],
+rc3:[["Bedingung im TT-System?","<b>R<sub>A</sub> · I<sub>ΔN</sub> ≤ 50 V</b>"],["Größter R<sub>A</sub> bei 30 mA?","<b>1666 Ω</b>"],["Größter R<sub>A</sub> bei 300 mA?","<b>166 Ω</b>"],["Wann steigt R<sub>A</sub>?","Bei <b>trockenem</b> oder gefrorenem Boden."],["Höchstwerte auf- oder abrunden?","<b>Abrunden</b>"]],
+rc4:[["Zwei Bedingungen für Selektivität?","Kennzeichen <b>S</b> und mindestens <b>dreifacher</b> Bemessungsfehlerstrom."],["Was erkennt Typ A?","Wechsel- und <b>pulsierende Gleichfehlerströme</b>."],["Was erkennt nur Typ B?","<b>Glatte Gleichfehlerströme</b>"],["Was prüft die Prüftaste?","Nur den <b>RCD selbst</b>, nicht Erder und Schutzleiter."],["Der RCD löst ständig aus. Was tun?","<b>Fehler suchen</b>, Stromkreise aufteilen, nie überbrücken."]]
+});
+const mcq=(k,f,o,e,bild)=>Object.assign({typ:"mc",k,f,o,r:0,e},bild?{bild}:{});
+const zq=(k,f,l,nk,einheit,e)=>({typ:"zahl",k,f,l,nk,einheit,e});
+Object.assign(QUIZ,{
+ns1:[mcq("IA2","Welches Netzsystem zeigt das Bild?",["TN-C-S","TN-C","TT"],"Der PEN wird im Gebäude aufgeteilt.",()=>netzBild("TN-C-S")),mcq("IA2","Welches Netzsystem zeigt das Bild?",["TT","IT","TN-S"],"Das Gerät hat einen eigenen Erder, der Transformator ist direkt geerdet.",()=>netzBild("TT")),
+ {typ:"zu",k:"IA1",f:"Ordne die Buchstaben zu.",p:[["T an 1. Stelle","Stromquelle direkt geerdet"],["I an 1. Stelle","Stromquelle isoliert"],["T an 2. Stelle","Gehäuse mit eigenem Erder"],["C","N und PE in einem Leiter"],["S","N und PE getrennt"]],e:"Erste Stelle: Stromquelle, zweite Stelle: Gehäuse, danach N und PE."},
+ mcq("IA2","Warum nutzt man im Operationssaal ein IT-System?",["Beim ersten Fehler läuft die Anlage weiter.","Die Spannung an den Geräten ist dort kleiner als 50 V.","Es braucht dort keinen Schutzleiter."],"Der erste Fehler wird gemeldet, aber nicht abgeschaltet."),mcq("IA1","Welches System findest du heute in Wohngebäuden am häufigsten?",["TN-C-S","TN-C","IT"],"PEN bis ins Gebäude, danach getrennt.")],
+ns2:[zq("IA1","Welchen Querschnitt muss ein PEN aus Kupfer mindestens haben?",10,0,"mm²","10 mm² Cu, bei Aluminium 16 mm²."),mcq("IA2","Klassische Nullung, der PEN ist vor der Steckdose unterbrochen. Wann steht das Gehäuse eines fehlerfreien Geräts unter Spannung?",["sobald das Gerät eingeschaltet ist","erst wenn die Sicherung ausgelöst hat","nur bei einem Körperschluss"],"Die Spannung kommt über das eingeschaltete Gerät."),
+ mcq("IC2","Ein Kollege verbindet in einer Steckdose hinter dem Verteiler N und PE. Was sagst du?",["Verboten, Betriebsstrom fließt dann über den PE.","Erlaubt, wenn der Querschnitt mindestens 2,5 mm² beträgt.","Das ist sogar besser, weil doppelt geerdet wird."],"Nach der Aufteilung bleiben N und PE getrennt."),mcq("IA1","Wie ist ein PEN-Leiter gekennzeichnet?",["grün-gelb, an den Enden blau markiert","durchgehend blau, in der Mitte grün-gelb markiert","schwarz, an den Enden grün-gelb markiert"],"Beide Aufgaben sind erkennbar."),
+ mcq("IA2","Dreiadrige Leitung, der N ist unterbrochen. Was gilt für das Gehäuse?",["Es bleibt über den PE geerdet.","Es liegt an 230 V gegen Erde, wie beim PEN-Bruch.","Es liegt an 400 V."],"Der eigene PE hält das Gehäuse auf Erdpotenzial.")],
+ns3:[zq("IA3","TN-System: Z<sub>S</sub> = 0,69 Ω, U₀ = 230 V. Berechne I<sub>F</sub>.",230/.69,1,"A","I<sub>F</sub> = 230 V / 0,69 Ω = 333,3 A."),zq("IA3","TT-System: R<sub>A</sub> = 62 Ω, R<sub>B</sub> = 2 Ω, U₀ = 230 V, Leitung vernachlässigt. Berechne I<sub>F</sub>.",230/64,2,"A","I<sub>F</sub> = 230 V / 64 Ω = 3,59 A."),zq("IA3","Durch R<sub>A</sub> = 55 Ω fließen 4 A Fehlerstrom. Welche Spannung liegt am Gehäuse?",220,0,"V","U<sub>F</sub> = 4 A · 55 Ω = 220 V."),
+ mcq("IB2","Körperschluss im TT-System: Wie läuft der Fehlerstrom zurück?",["über R<sub>A</sub>, Erdreich und R<sub>B</sub>","über den N zum Sternpunkt","über den PEN zum Sternpunkt"],"Gehäuse und N sind nicht verbunden."),mcq("IA2","Warum ist der Fehlerstrom im TN-System so groß?",["Der Rückweg besteht ganz aus Kupfer.","Die Netzspannung ist dort höher.","Der Transformator ist nicht geerdet."],"Die Schleife hat nur etwa 0,3 bis 2 Ω."),mcq("IA2","Du misst L gegen PE 229 V. Was weißt du über das Netzsystem?",["nichts Sicheres, TN und TT sind möglich","es ist ein TN-System, weil der PE angeschlossen ist","es ist ein TT-System"],"In beiden Systemen sind es rund 230 V.")],
+ab1:[mcq("IA1","Steckdose im TT-System, 230 V: Wie schnell muss abgeschaltet werden?",["in höchstens 0,2 s","in höchstens 0,4 s","in höchstens 5 s"],"TT: 0,2 s, TN: 0,4 s."),mcq("IA1","Verteilungsstromkreis im TN-System: Welche Abschaltzeit gilt?",["5 s","1 s","0,4 s"],"Im TT-System wäre es 1 s."),mcq("IA2","Warum ist die Zeit im TT-System kürzer?",["Am Gehäuse liegt fast die volle Netzspannung.","Der Fehlerstrom ist dort viel größer.","Die Leitungen werden schneller warm."],"Höhere Berührungsspannung heißt größere Gefahr."),
+ mcq("IA3","Es fließen I<sub>F</sub> = 145 A. Der LS-Schalter braucht I<sub>a</sub> = 125 A. Was gilt?",["Er schaltet rechtzeitig ab.","Er schaltet vielleicht ab, 145 A sind zu knapp.","Er schaltet nicht ab."],"145 A sind mehr als 125 A."),zq("IA1","Steckdose im TN-System bei 230 V: Nenne die höchste Abschaltzeit in Millisekunden.",400,0,"ms","0,4 s = 400 ms.")],
+ab2:[zq("IA3","Berechne I<sub>a</sub> für einen C20.",200,0,"A","10 · 20 A = 200 A."),zq("IA3","Berechne I<sub>a</sub> für einen B32.",160,0,"A","5 · 32 A = 160 A."),mcq("IA2","Durch einen B10 fließen 14 A. Welcher Auslöser reagiert?",["das Bimetall, nach längerer Zeit","der Magnetauslöser, in weniger als 0,1 s","keiner, 14 A sind erlaubt"],"1,4 · I<sub>n</sub> ist Überlast. Zwischen 1,13 und 1,45 · I<sub>n</sub> kann es auch über eine Stunde dauern."),
+ mcq("IA2","Durch einen C16 fließen 110 A. Was passiert?",["Er kann sofort auslösen, muss aber nicht.","Er löst sicher in weniger als 0,1 s aus.","Er bleibt dauerhaft eingeschaltet."],"Der Bereich liegt zwischen 80 A und 160 A."),mcq("IA3","Welcher LS-Schalter braucht den kleinsten Fehlerstrom für die Sofortauslösung?",["B16","C10","D6"],"B16: 80 A, C10: 100 A, D6: 120 A."),mcq("IA1","Woher bekommst du I<sub>a</sub> einer Schmelzsicherung gG?",["aus der Zeit-Strom-Kennlinie","aus der Formel I<sub>a</sub> = 5 · I<sub>n</sub> wie bei Typ B","aus dem Aufdruck der Farbe"],"Es gibt keinen festen Faktor.")],
+ab3:[zq("IA3","Z<sub>V</sub> = 0,28 Ω, 34 m Leitung, 2,5 mm² Cu, κ = 56 m/(Ω·mm²). Berechne Z<sub>S</sub>.",.28+68/140,2,"Ω","0,28 Ω + 68 / 140 Ω = 0,28 Ω + 0,49 Ω = 0,77 Ω."),zq("IA3","Z<sub>V</sub> = 0,41 Ω, 19 m Leitung, 1,5 mm² Cu, κ = 56 m/(Ω·mm²). Berechne Z<sub>S</sub>.",.41+38/84,2,"Ω","0,41 Ω + 38 / 84 Ω = 0,41 Ω + 0,45 Ω = 0,86 Ω."),mcq("IA2","Warum steht in der Formel 2 · l?",["Der Strom fließt durch L und PE.","Der Strom fließt durch L und N.","Es gibt zwei LS-Schalter."],"Bei Körperschluss ist der PE der Rückweg."),
+ mcq("IB2","Ein Stromkreis hat fünf Steckdosen. Wo misst du Z<sub>S</sub>?",["an der letzten, am weitesten entfernten","an der ersten nach dem Verteiler","an der mit dem größten Gerät"],"Dort ist Z<sub>S</sub> am größten."),mcq("IA2","Welche Änderung verkleinert Z<sub>S</sub>?",["größerer Querschnitt","längere Leitung","größerer LS-Schalter"],"Mehr Querschnitt heißt weniger Widerstand.")],
+ab4:[zq("IA3","B13, U₀ = 230 V: Wie groß darf die gerechnete Schleifenimpedanz höchstens sein?",230/65,2,"Ω","230 V / 65 A = 3,54 Ω."),zq("IA3","C20, U₀ = 230 V: Wie groß darf der <b>Messwert</b> höchstens sein?",2/3*230/200,2,"Ω","2/3 · 230 V / 200 A = 0,77 Ω."),mcq("IA3","B32: Der Messwert beträgt 1,20 Ω. Wie urteilst du?",["nicht bestanden, erlaubt sind 0,96 Ω","bestanden, erlaubt sind 1,44 Ω","bestanden, jeder Wert unter 2 Ω ist gut"],"Für Messwerte gilt 2/3 · 230 V / 160 A = 0,96 Ω."),
+ mcq("IC3","Der Messwert ist zu groß. Der Kunde schlägt einen stärkeren LS-Schalter vor. Deine Antwort?",["Nein, dann wird I<sub>a</sub> noch größer.","Ja, ein stärkerer LS-Schalter löst schneller aus.","Ja, wenn die Leitung kurz ist."],"Außerdem wäre die Leitung bei Überlast nicht geschützt."),mcq("IA2","Warum gilt für Messwerte die strengere Grenze?",["Die Leitung ist beim Messen kälter als im Betrieb.","Das Messgerät misst nur den Außenleiter.","Die Netzspannung sinkt beim Messen auf 2/3."],"Warm steigt der Widerstand, dazu kommt die Messabweichung."),mcq("IB2","Der Messwert ist viel größer als der gerechnete Wert. Was prüfst du zuerst?",["die Klemmen und den Schutzleiter","die Kennfarben der drei Außenleiter","die Drehrichtung des Motors"],"Lockere Klemmen sind die häufigste Ursache.")],
+rc1:[mcq("IA2","Hin 5,000 A, zurück 4,960 A. Was macht ein RCD mit 30 mA?",["Er muss auslösen.","Er kann auslösen.","Er darf nicht auslösen."],"Differenz 40 mA, mehr als 30 mA."),mcq("IA2","Hin 5,000 A, zurück 4,988 A. Was macht ein RCD mit 30 mA?",["Er darf nicht auslösen.","Er kann auslösen.","Er muss auslösen."],"Differenz 12 mA, weniger als 15 mA."),zq("IA3","Hin 3,250 A, zurück 3,215 A. Wie groß ist der Differenzstrom in Milliampere?",35,0,"mA","3,250 A − 3,215 A = 0,035 A = 35 mA."),mcq("IA2","Durch einen Menschen fließen 90 mA, ein RCD mit 30 mA ist eingebaut. Was stimmt?",["90 mA fließen, aber nur sehr kurz.","Der RCD lässt höchstens 30 mA fließen.","Es fließt gar kein Strom."],"Der RCD begrenzt die Zeit, nicht den Strom."),mcq("IA1","Wie heißt das Bauteil, das Hin- und Rückstrom vergleicht?",["Summenstromwandler","Bimetall","elektromagnetischer Auslöser"],"Durch ihn laufen L und N.")],
+rc2:[mcq("IA2","Welcher Fehler löst den RCD <b>nicht</b> aus?",["Überlast durch zu viele Geräte","Körperschluss mit intaktem PE","Berührung des L auf feuchtem Boden"],"Bei Überlast sind Hin- und Rückstrom gleich."),mcq("IA3","Ein Mensch berührt den L, 110 mA fließen zur Erde. Welcher RCD muss auslösen?",["30 mA","300 mA","500 mA"],"300 mA darf bis 150 mA eingeschaltet bleiben, 500 mA bis 250 mA."),mcq("IA1","Was ist ein FI/LS-Schalter?",["RCD und LS-Schalter in einem Gerät","ein RCD mit besonders kleinem Bemessungsstrom","ein LS-Schalter ohne Bimetall"],"Englisch RCBO."),mcq("IA1","Für welche Steckdosen sind höchstens 30 mA vorgeschrieben?",["bis 32 A","nur im Freien","nur im Bad"],"Dazu kommen bewegliche Geräte im Freien bis 32 A."),mcq("IC2","Jemand steht isoliert und fasst L und N an. Was gilt?",["Lebensgefahr, der RCD löst nicht aus.","Keine Gefahr, der RCD löst aus.","Keine Gefahr, der LS-Schalter löst aus."],"Der Strom kommt über den N zurück.")],
+rc3:[zq("IA3","R<sub>A</sub> = 74 Ω, RCD mit 300 mA. Berechne R<sub>A</sub> · I<sub>ΔN</sub>.",22.2,1,"V","74 Ω · 0,3 A = 22,2 V, kleiner als 50 V."),mcq("IA3","R<sub>A</sub> = 210 Ω, RCD mit 300 mA im TT-System. Was gilt?",["nicht erfüllt, 63 V sind zu viel","erfüllt, 6,3 V sind weniger als 50 V","erfüllt, 210 Ω sind erlaubt"],"210 Ω · 0,3 A = 63 V."),zq("IA3","Wie groß darf R<sub>A</sub> bei 100 mA höchstens sein?",500,0,"Ω","50 V / 0,1 A = 500 Ω."),mcq("IA2","Warum plant man bei R<sub>A</sub> Reserve ein?",["Trockener Boden leitet schlechter.","Kupfer wird im Boden dicker.","Der RCD wird mit der Zeit empfindlicher."],"Auch Frost erhöht R<sub>A</sub>."),mcq("IC3","R<sub>A</sub> = 210 Ω. Welcher Vorschlag ist richtig?",["RCD mit 30 mA einsetzen","LS-Schalter C16 einsetzen","RCD mit 500 mA einsetzen"],"210 Ω · 0,03 A = 6,3 V.")],
+rc4:[mcq("IA3","Vor einem RCD mit 30 mA soll ein selektiver sitzen. Welcher passt?",["300 mA mit Kennzeichen S","300 mA ohne Kennzeichen","30 mA mit Kennzeichen S"],"S und mindestens der dreifache Wert, beides ist nötig."),{typ:"zu",k:"IA1",f:"Ordne die RCD-Typen zu.",p:[["Typ AC","nur Wechselfehlerströme"],["Typ A","auch pulsierende Gleichfehlerströme"],["Typ F","auch Mischfrequenzen"],["Typ B","auch glatte Gleichfehlerströme"]],e:"Jeder Typ kann alles, was der vorige kann, und noch etwas mehr."},
+ mcq("IA2","Die Prüftaste löst den RCD aus. Was ist damit bewiesen?",["Der RCD selbst löst aus.","Der Widerstand des Erders ist klein genug.","Der Schutzleiter ist in Ordnung."],"Mehr sagt sie nicht."),mcq("IC3","Ein RCD löst jede Woche aus. Der Kunde will einen mit 300 mA. Deine Antwort?",["Fehler suchen und Stromkreise aufteilen","300 mA einbauen und beobachten","den RCD überbrücken und beobachten"],"Das Auslösen ist eine Warnung."),mcq("IB2","Womit prüfst du Auslösestrom und Auslösezeit?",["mit dem Installationstester","mit dem zweipoligen Spannungsprüfer","mit der Prüftaste"],"Nur er erzeugt einen definierten Fehlerstrom.")]
+});
+
+const SEITEN = [["start","🗺️ Übersicht LF 5"],["ld","🍳 Leitungen dimensionieren"],["gf","⚠️ Gefahren und Sicherheit"],["ns","🔌 Netzsysteme"],["ab","⏱️ Abschaltbedingungen"],["rcd","🛡️ RCD"],["fs","🧩 Fehlerstromkreis-Trainer"],["arena","🎮 Arena"],["info","ℹ️ So lernst du"]];
 const HOME_URL="https://bs1-et.github.io/EEG11/";
 const HOME_BTN=`<button onclick="location.href=HOME_URL" title="Zur Startseite der EEG 11 mit allen Lern-Apps">🏠 EEG 11</button>`;
 function nav(aktiv){
- $("#nav").innerHTML = HOME_BTN + SEITEN.map(([id,t])=>`<button class="${id===aktiv?'aktiv':''}" onclick="zeige('${id}')">${t}</button>`).join("")
+ $("#nav").innerHTML = HOME_BTN + SEITEN.filter(([id])=>{const t=THEMEN.find(x=>x.id===id);return !t||t.aktiv||stand.lehrer;}).map(([id,t])=>`<button class="${id===aktiv?'aktiv':''}" onclick="zeige('${id}')">${t}</button>`).join("")
   + (stand.lehrer?`<span style="margin-left:auto;align-self:center;font-size:12px;background:var(--gelb-hell);border:1px solid var(--gelb);border-radius:12px;padding:4px 10px">👩‍🏫 Lehrermodus · <a href="?L0">beenden</a></span>`:"");
  gmLeiste();
 }
@@ -1368,9 +1599,9 @@ function seiteStart(){
   <p class="klein">Lernfeld 5: Elektroenergieversorgung und Sicherheit von Anlagen und Geräten konzipieren · Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
   <div class="hinweis">🎮 <b>Gaming-Modus:</b> Sammle ⚡ Volt, halte deine 🔥 Uptime und lade mit deiner Klasse den 🔋 Klassen-Akku. Alles dazu in der <a href="#" onclick="zeige('arena');return false">Arena</a>.</div></div>
  <div class="raster">${THEMEN.map(t=>{
-  if(!t.aktiv) return `<div class="station zu"><span class="badge">🔒 folgt</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p></div>`;
+  if(!t.aktiv&&!(stand.lehrer&&THEMA_ST[t.id])) return `<div class="station zu"><span class="badge">🔒 folgt</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p></div>`;
   const fp=themaFortschritt(t.id), fertig=(stand.quiz[testId(t.id)]||0)>=80;
-  return `<div class="station" onclick="zeige('${t.id}')"><span class="badge ${fertig?'ok':''}">${fertig?'✓ abgeschlossen':'offen'}</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p>
+  return `<div class="station" onclick="zeige('${t.id}')"><span class="badge ${fertig?'ok':''}">${!t.aktiv?'🔒 nur Lehrermodus':fertig?'✓ abgeschlossen':'offen'}</span><div class="nr">Thema ${t.nr}</div><div class="icon">${t.icon}</div><h3>${t.titel}</h3><p>${t.text}</p>
    <div class="balken"><div style="width:${fp}%"></div></div><div class="status">Stationen bestanden: ${fp} %</div></div>`;}).join("")}</div>`;
 }
 function seiteThema(t){
@@ -1378,7 +1609,7 @@ function seiteThema(t){
  $("#app").innerHTML = `
  <div class="karte"><button class="btn zweit klein" onclick="zeige('start')">← Übersicht LF 5</button>
   <h2 style="margin-top:12px">${T.icon} Thema ${T.nr}: ${T.titel}</h2>
-  <div class="merke"><b>Leitsituation:</b> ${LEIT[t]}</div>
+  <div class="merke">${LEIT[t].startsWith("Gehört")?"":"<b>Leitsituation:</b> "}${LEIT[t]}</div>
   <h3>Dein Lernpfad</h3>
   <p class="klein">Alle Stationen sind offen. Die Reihenfolge von oben nach unten ist empfohlen. Kennst du deine Schwächen (Punktmatrix unten, Quizergebnisse), starte direkt dort. Eine Station gilt ab 80 % im Quiz als geschafft ✓.</p>
   <div class="pfad">${STL.map((s,i)=>{const q=stand.quiz[s.id],kp=KARTEN[s.id]?kartenFortschritt(s.id):null;
@@ -1461,7 +1692,7 @@ function quizEnde(){
  document.getElementById(Q.ziel).innerHTML=`<div class="ergebnis">${pz} % – ${pz>=80?'bestanden ✓':'noch nicht bestanden'}</div><p>${Q.punkte} von ${Q.fragen.length} Fragen richtig.</p>${koordTabelle()}
   ${falsch.length?`<div class="merke"><b>Das wiederholst du noch einmal:</b><ul>${falsch.map(x=>`<li>${x.f}</li>`).join("")}</ul></div>`:''}
   ${pz>=80&&n?`<p><button class="btn gruen" onclick="zeige('${n.id}')">Weiter zu: ${n.titel} →</button></p>`:""}
-  ${pz>=80&&st&&st.test?`<div class="feedback ok">🎉 <b>Thema abgeschlossen!</b> Zeig dein Ergebnis deiner Lehrkraft – dann darfst du mit auf die Baustelle.</div>`:""}
+  ${pz>=80&&st&&st.test?`<div class="feedback ok">🎉 <b>Thema abgeschlossen!</b> Zeig dein Ergebnis deiner Lehrkraft${["ld","gf"].includes(qt)?" – dann darfst du mit auf die Baustelle":""}.</div>`:""}
   ${pz<80?`<div class="hinweis">Unter 80 %: Wiederhole die Erklärung und die Karteikarten zu den falschen Fragen und versuch es noch einmal.</div>`:""}
   <button class="btn ${pz>=80?'zweit':''}" onclick="quizStart(Q.name,Q.fragen,Q.ziel,Q.speicherId)">Quiz wiederholen</button> <button class="btn zweit" onclick="zeige('${qt}')">Zum Lernpfad</button>`;
 }
